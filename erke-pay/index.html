@@ -130,6 +130,7 @@ textarea.inp{height:auto;min-height:90px;padding:12px 14px;resize:vertical}
 .tog.on{background:var(--b5)}.tog.on::after{left:21px}
 .prow{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px}
 .prow img,.prow .thumb{width:56px;height:56px;border-radius:14px}
+.prow .qe{width:36px;height:36px;border-radius:18px;color:var(--b7)}
 .prow .pn{font-weight:600}.prow .pp{font-weight:800;color:var(--b7)}
 .prow.off .pn,.prow.off .pp{color:var(--mut)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -429,7 +430,7 @@ routes.products=()=>{const cats=[...new Set(A.products.map(p=>p.category).filter
   <div class="chips"><button class="chip ${!A.pcat?'on':''}" onclick="A.pcat='';render(true)">Барлығы<i>${A.products.length}</i></button>${cats.map(c=>`<button class="chip ${A.pcat===c?'on':''}" onclick="A.pcat=this.dataset.c;render(true)" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
   <div class="row" style="gap:10px"><div class="card row sp" style="padding:12px"><span style="width:10px;height:10px;border-radius:5px;background:var(--rdy)"></span><b style="font-size:20px">${on}</b><span class="sm mut">Сатылымда</span></div><div class="card row sp" style="padding:12px"><span style="width:10px;height:10px;border-radius:5px;background:var(--can)"></span><b style="font-size:20px">${A.products.length-on}</b><span class="sm mut">Қолжетімсіз</span></div></div>
   <div class="list ${innerWidth>=900?'grid2':''}">${list.map(p=>`<div class="prow ${p.is_available?'':'off'}"><button style="display:contents" onclick="${can.prodEdit()?`go('#/product/${p.id}')`:''}">${p.image_url?`<img src="${esc(p.image_url)}" alt="" loading="lazy" style="object-fit:cover">`:`<span class="thumb">${esc(initials(p.name))}</span>`}<div class="sp" style="text-align:left"><div class="pn">${esc(p.name)}</div><div class="xs mut">${esc([p.category,p.size].filter(Boolean).join(' · '))}</div><div class="pp">${fmt(p.price)}${p.stock!=null?` <span class="xs" style="font-weight:600;color:${p.stock<=5?'var(--can)':'var(--mut)'}">· қоймада ${p.stock}</span>`:''}</div></div></button>
-   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><button class="tog ${p.is_available?'on':''}" aria-label="Қолжетімділік" onclick="toggleAvail('${p.id}',this)"></button><span class="xs" style="color:${p.is_available?'var(--rdy)':'var(--can)'};font-weight:500">${p.is_available?'Қолжетімді':'Қолжетімсіз'}</span></div></div>`).join('')||'<div class="card empty"><b>Тауар табылмады</b></div>'}</div>`;
+   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div style="display:flex;align-items:center;gap:8px">${can.prodEdit()?`<button class="ib qe" aria-label="Атауы мен бағасын өзгерту" title="Атауы мен бағасын өзгерту" onclick="quickEdit('${p.id}')">${ic(I.edit,18,2)}</button>`:''}<button class="tog ${p.is_available?'on':''}" aria-label="Қолжетімділік" onclick="toggleAvail('${p.id}',this)"></button></div><span class="xs" style="color:${p.is_available?'var(--rdy)':'var(--can)'};font-weight:500">${p.is_available?'Қолжетімді':'Қолжетімсіз'}</span></div></div>`).join('')||'<div class="card empty"><b>Тауар табылмады</b></div>'}</div>`;
   return page('products','Тауарлар',body,{right:can.prodEdit()?`<button class="ib g" onclick="go('#/product/new')" aria-label="Тауар қосу">${ic(I.plus,20,2.4)}</button>`:''})};
 let pimg=null;
 routes.product=(id)=>{if(!can.prodEdit())return page('products','Тауар',`<div class="card empty"><b>Құқық жоқ</b>Тауарды тек иесі немесе менеджер өзгерте алады.</div>`,{back:'#/products'});
@@ -461,6 +462,19 @@ async function saveProduct(id){const name=$('#fn').value.trim(),category=$('#fc'
     if(res.error)throw res.error;const i=A.products.findIndex(p=>p.id===res.data.id);if(i<0)A.products.push(res.data);else A.products[i]=res.data;
     toast(id==='new'?'Тауар қосылды — ERKE MD-де көрінеді':'Сақталды');go('#/products')}
   catch(e){toast('Қате: '+e.message);b.disabled=false;b.textContent='Қайта сақтау'}}
+/* жылдам өңдеу: атауы мен бағасы (қарындаш батырмасы) */
+function quickEdit(id){if(!can.prodEdit()){toast('Құқық жоқ');return}const p=A.products.find(x=>x.id===id);if(!p)return;
+  modal(`<h3 style="font-size:18px">Тауарды өзгерту</h3>
+  <div class="fld"><label>Тауар атауы</label><input id="qn" class="inp" value="${esc(p.name)}" placeholder="Мысалы: Шұбат"></div>
+  <div class="fld"><label>Бағасы, ₸</label><input id="qp" class="inp" type="number" inputmode="numeric" min="0" step="1" value="${p.price??''}" placeholder="0"></div>
+  <div class="acts"><button class="btn ghost" onclick="closeModal()">Бас тарту</button><button class="btn" id="qsave" onclick="saveQuick('${id}')">${ic(I.check,18,2.2)} Сақтау</button></div>`);
+  setTimeout(()=>{const i=$('#qn');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},50)}
+async function saveQuick(id){const name=$('#qn').value.trim(),price=parseInt($('#qp').value,10);
+  if(!name){toast('Тауар атауын жазыңыз');return}if(!(price>=0)){toast('Бағасын дұрыс жазыңыз');return}
+  const b=$('#qsave');b.disabled=true;
+  const {data,error}=await SB.from('products').update({name,price}).eq('id',id).select().single();
+  b.disabled=false;if(error){toast('Қате: '+error.message);return}
+  const i=A.products.findIndex(x=>x.id===id);if(i>=0)A.products[i]=data;closeModal();toast('Сақталды — ERKE MD-де де жаңарды');render(true)}
 async function delProduct(id){modal(`<h3 style="font-size:18px">Тауарды өшіру керек пе?</h3><p class="sm mut">Тауар ERKE MD-ден де жоғалады. Бұрынғы заказдардағы жазбалар сақталады.</p><div class="acts"><button class="btn ghost" onclick="closeModal()">Жоқ</button><button class="btn danger" onclick="closeModal();reallyDel('${id}')">Өшіру</button></div>`)}
 async function reallyDel(id){const {error}=await SB.from('products').delete().eq('id',id);if(error){toast('Қате: '+error.message);return}A.products=A.products.filter(p=>p.id!==id);toast('Өшірілді');go('#/products')}
 
