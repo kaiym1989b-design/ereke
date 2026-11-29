@@ -16,9 +16,9 @@
 
 const EXP_CATS=['Тауар сатып алу','Жалға алу','Жарық, су, жылу','Жалақы','Көлік, жеткізу','Байланыс, интернет','Жарнама','Салық, алымдар','Жөндеу, құрал-жабдық','Басқа'];
 const EXP_PURCHASE='Тауар сатып алу';
-can.costs=()=>['OWNER','MANAGER','ACCOUNTANT'].includes(A.role);
-can.costEdit=()=>['OWNER','MANAGER'].includes(A.role);
-can.expenses=()=>['OWNER','MANAGER','ACCOUNTANT'].includes(A.role);
+can.costs=()=>['OWNER','IT_HEAD','MANAGER','ACCOUNTANT'].includes(A.role);
+can.costEdit=()=>['OWNER','IT_HEAD','MANAGER'].includes(A.role);
+can.expenses=()=>['OWNER','IT_HEAD','MANAGER','ACCOUNTANT'].includes(A.role);
 
 const R={key:'',busy:false,err:'',orders:[],itemCosts:new Map(),expenses:[],costs:new Map(),costsLoaded:false,noDb:false};
 A.rp=LS.get('rp','7');A.rpFrom=A.rpFrom||'';A.rpTo=A.rpTo||'';A.expMonth=A.expMonth||'';
