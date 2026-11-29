@@ -44,7 +44,7 @@ svg{flex:none}
 .ib{width:40px;height:40px;border-radius:20px;background:var(--bg);display:grid;place-items:center;flex:none;position:relative}
 .ib.g{background:var(--b5);color:#fff}
 .wrap{padding:14px 16px;display:flex;flex-direction:column;gap:12px;max-width:1100px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(env(safe-area-inset-bottom) + 8px)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(env(safe-area-inset-bottom) + 8px)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--mut);position:relative}
 .nav .pill{width:52px;height:30px;border-radius:15px;display:grid;place-items:center;position:relative}
 .nav button.on{color:var(--b7);font-weight:700}.nav button.on .pill{background:var(--b1)}
@@ -184,6 +184,17 @@ textarea.inp{height:auto;min-height:90px;padding:12px 14px;resize:vertical}
 .live.off{color:var(--mut);background:var(--bg)}.live.off::before{animation:none}
 @keyframes pl{50%{opacity:.25}}
 .sound{display:flex;align-items:center;gap:10px;background:var(--new1);color:var(--new);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
+/* CRM */
+.crm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.crm-kpi{background:var(--card);border-radius:16px;padding:12px;min-width:0}.crm-kpi b{display:block;font-size:22px;font-weight:800;margin:6px 0}.crm-kpi span{display:block;font-size:11px;color:var(--mut);line-height:1.35}
+.crm-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px}.crm-filter .inp{height:44px;font-size:13px}
+.crm-customer{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:13px;text-align:left;width:100%}
+.crm-customer .av{width:42px;height:42px}.crm-customer b{font-size:14px}.crm-customer .crm-customer-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px}
+.crm-tags{display:flex;flex-wrap:wrap;gap:6px}.crm-tag{display:inline-flex;align-items:center;gap:5px;border-radius:20px;background:var(--b1);color:var(--b7);padding:5px 9px;font-size:12px;font-weight:600}
+.crm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.crm-actions .btn{padding:0 8px;font-size:13px}
+.kanban{display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px;scroll-snap-type:x mandatory}.kanban-col{flex:0 0 min(82vw,300px);min-height:220px;background:var(--bg);border-radius:16px;padding:10px;scroll-snap-align:start}.kanban-col.over{outline:2px dashed var(--b5)}.kanban-col h3{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:2px 2px 10px}.kanban-col .list{gap:8px}.kanban-card{cursor:grab;padding:11px}
+.crm-task{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.crm-task:last-child{border-bottom:0}.crm-task input{width:20px;height:20px;accent-color:var(--b5);flex:none;margin-top:2px}.crm-task.done b{text-decoration:line-through;color:var(--mut)}
+@media (min-width:900px){.crm-cards{gap:12px}.crm-kpi{padding:16px}.crm-kpi b{font-size:26px}.crm-filter{grid-template-columns:minmax(220px,2fr) 1fr 1fr}.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.kanban-col{min-width:0;flex:auto}.crm-customer:hover{box-shadow:0 4px 18px rgba(0,0,0,.06)}}
 </style>
 <!-- PostHog аналитика -->
 <script>
@@ -201,7 +212,7 @@ posthog.register({app:'erke-pay'});
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>(Number(n)||0).toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const fmt=n=>(Number(n)||0).toLocaleString('ru-RU').replace(/[\u00a0\u202f,]/g,' ')+' ₸';
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('erkepay-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('erkepay-'+k,JSON.stringify(v))}catch(e){}}};
 const CFG=window.ERKE_CFG;
 const SB=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'erkepay-auth'}});
@@ -223,7 +234,7 @@ const initials=n=>(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ---------- state ---------- */
-const A={session:null,user:null,profile:null,members:[],store:null,role:null,orders:[],products:[],loaded:false,live:false,ch:null,filter:'ALL',period:'today',q:'',pq:'',pcat:'',rp:'7',sound:LS.get('sound',true),busy:false};
+const A={session:null,user:null,profile:null,members:[],store:null,role:null,orders:[],products:[],loaded:false,live:false,ch:null,filter:'ALL',period:'today',q:'',pq:'',pcat:'',rp:'7',sound:LS.get('sound',true),busy:false,crmCustomers:[],crmTasks:[],crmAvailable:null,crmDetailId:null,crmNotes:[],crmDetailTasks:[],crmQ:'',crmTag:'ALL',crmSource:'ALL'};
 A.theme=LS.get('theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
 function applyTheme(){document.documentElement.dataset.theme=A.theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=A.theme==='dark'?'#071F0C':'#1B5E20'}
 applyTheme();
@@ -254,10 +265,29 @@ async function loadMe(){
   A.profile=prof;A.members=mem||[];
   const pick=A.members.find(m=>m.store_id===LS.get('store',''))||A.members[0];
   A.store=pick?pick.stores:null;A.role=pick?pick.role:null;
-  if(A.store){LS.set('store',A.store.id);await Promise.all([loadOrders(),loadProducts()]);subscribe()}
+  if(A.store){LS.set('store',A.store.id);await Promise.all([loadOrders(),loadProducts(),loadCRM()]);subscribe()}
   A.loaded=true}
 async function loadOrders(){const {data,error}=await SB.from('orders').select('*,order_items(*)').eq('store_id',A.store.id).order('created_at',{ascending:false}).limit(500);if(!error)A.orders=data||[]}
 async function loadProducts(){const {data,error}=await SB.from('products').select('*').eq('store_id',A.store.id).order('sort').order('created_at');if(!error)A.products=data||[]}
+async function loadCRM(){
+  if(!A.store)return;
+  const [{data:customers,error:ce},{data:stats,error:se},{data:tasks,error:te}]=await Promise.all([
+    SB.from('customers').select('*').eq('store_id',A.store.id).order('created_at',{ascending:false}).limit(1000),
+    SB.from('customer_stats').select('*').eq('store_id',A.store.id),
+    SB.from('crm_tasks').select('*,customers(id,full_name,phone)').eq('store_id',A.store.id).order('due_at')
+  ]);
+  const err=ce||se||te;
+  if(err){A.crmAvailable=false;A.crmCustomers=[];A.crmTasks=[];return}
+  const statMap=new Map((stats||[]).map(x=>[x.customer_id,x]));
+  A.crmCustomers=(customers||[]).map(c=>({...c,stats:statMap.get(c.id)||{orders_count:0,total_spent:0,avg_check:0,first_order_at:null,last_order_at:null}}));
+  A.crmTasks=tasks||[];A.crmAvailable=true;
+}
+const almatyDate=t=>t?new Date(t).toLocaleString('kk-KZ',{timeZone:'Asia/Almaty',day:'2-digit',month:'short',year:'numeric'}):'—';
+const almatyDateTime=t=>t?new Date(t).toLocaleString('kk-KZ',{timeZone:'Asia/Almaty',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const almatyNow=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}));
+const almatyWeekStart=()=>{const d=almatyNow();d.setHours(0,0,0,0);const offset=(d.getDay()+6)%7;d.setDate(d.getDate()-offset);return d};
+const crmPhone=p=>String(p||'').replace(/[^\d]/g,'');
+const crmCustomer=id=>A.crmCustomers.find(c=>c.id===id);
 async function fetchOrder(id){const {data}=await SB.from('orders').select('*,order_items(*)').eq('id',id).maybeSingle();return data}
 function upsertOrder(o){if(!o)return;const i=A.orders.findIndex(x=>x.id===o.id);if(i<0)A.orders.unshift(o);else A.orders[i]=o;A.orders.sort((a,b)=>dt(b.created_at)-dt(a.created_at))}
 function subscribe(){
@@ -299,10 +329,10 @@ function back(fb='#/home'){history.length>1?history.back():go(fb)}
 window.addEventListener('hashchange',()=>render());
 const routes={};
 function navbar(active){const newC=A.orders.filter(o=>o.status==='NEW').length;
-  const items=[['home','Басты','#/home',I.home],['store','Магазин','#/store',I.store],['orders','Заказдар','#/orders',I.box],['products','Тауарлар','#/products',I.tag],['profile','Профиль','#/profile',I.user]];
+  const items=[['home','Басты','#/home',I.home],['store','Магазин','#/store',I.store],['orders','Тапсырыс','#/orders',I.box],['products','Тауар','#/products',I.tag],['crm','Клиенттер','#/crm',I.users],['profile','Профиль','#/profile',I.user]];
   return `<nav class="nav">${items.map(([k,l,h,p])=>`<button class="${active===k?'on':''}" onclick="go('${h}')"><span class="pill">${ic(p)}${k==='orders'&&newC?`<span class="cnt">${newC}</span>`:''}</span>${l}</button>`).join('')}</nav>`}
 function sidebar(active){const newC=A.orders.filter(o=>o.status==='NEW').length;
-  const items=[['home','Басты бет','#/home',I.home],['store','Магазин','#/store',I.store],['orders','Заказдар','#/orders',I.box],['products','Тауарлар','#/products',I.tag],['staff','Қызметкерлер','#/staff',I.users],['report','Есеп','#/report',I.chart],['settings','Баптаулар','#/settings',I.gear]];
+  const items=[['home','Басты бет','#/home',I.home],['store','Магазин','#/store',I.store],['orders','Заказдар','#/orders',I.box],['products','Тауарлар','#/products',I.tag],['crm','Клиенттер','#/crm',I.users],['staff','Қызметкерлер','#/staff',I.users],['report','Есеп','#/report',I.chart],['settings','Баптаулар','#/settings',I.gear]];
   return `<aside class="side"><div class="logo" style="padding:0 8px 20px"><img class="m" src="logo.png" alt="EREKE"><div><b>ERKE</b><small>PAY</small></div></div>
   ${items.map(([k,l,h,p])=>`<button class="it ${active===k?'on':''}" onclick="go('${h}')">${ic(p,20)}<span>${l}</span>${k==='orders'&&newC?`<span class="n">${newC}</span>`:''}</button>`).join('')}
   <div style="flex:1"></div><button class="it" onclick="go('#/profile')" style="opacity:1;background:rgba(255,255,255,.08);height:auto;padding:12px"><span class="logo"><img class="m" src="logo.png" alt="EREKE" style="width:34px;height:34px;font-size:16px"></span><span style="flex:1;min-width:0"><b style="display:block;font-size:13.5px">${esc(A.store?.name||'')}</b><small style="opacity:.7;font-size:11.5px">${ROLES[A.role]||''} · ${esc(A.profile?.full_name||A.user?.email||'')}</small></span></button></aside>`}
@@ -351,6 +381,7 @@ routes.home=()=>{const s=todayStats();const news=A.orders.filter(o=>o.status==='
   <div class="dsale"><span style="opacity:.8">Бүгінгі сатылым</span><span class="v">${fmt(s.sales)}</span><span style="color:var(--gold);font-weight:600;font-size:13px">${s.n} заказ · орташа чек ${fmt(s.avg)}</span></div>
   <div class="row"><h3 class="sp" style="font-size:18px">Бүгінгі статистика</h3>${can.reports()?`<button class="link sm" onclick="go('#/report')">Есепті ашу</button>`:''}</div>
   <div class="stats">${FLOW.concat('CANCELLED').map(k=>`<button class="stat" onclick="A.filter='${k}';A.period='today';go('#/orders')"><span class="ic B-${k}" style="padding:0">${ic(I[ST[k][1]],16,2.2)}</span><b>${s.c[k]}</b><span>${ST[k][0]}</span></button>`).join('')}</div>
+  ${A.crmAvailable&&typeof crmCards==='function'?`<div class="row" style="margin-top:4px"><h3 class="sp" style="font-size:18px">Клиенттер</h3><button class="link" onclick="go('#/crm')">CRM ашу →</button></div>${crmCards()}<div class="row"><button class="btn soft s" onclick="go('#/funnel')">Сату воронкасы</button><button class="btn ghost s" onclick="go('#/tasks')">Тапсырмалар</button></div>`:''}
   <div class="row" style="margin-top:4px"><h3 class="sp" style="font-size:18px">Жаңа заказдар</h3>${news.length?`<span class="badge B-NEW">${news.length} жаңа</span>`:''}</div>
   ${news.length?`<div class="list">${news.map(o=>orderCard(o)).join('')}</div>`:`<div class="card empty"><b>Жаңа заказ жоқ</b>ERKE MD-ден заказ түскен сәтте осында пайда болады және дыбыстық белгі беріледі.<br><a class="btn soft s" style="margin-top:12px" href="https://ereke.vercel.app" target="_blank" rel="noopener">ERKE MD-ді ашып, заказ беру</a></div>`}
   ${A.sound&&!AC?`<button class="sound" onclick="unlockAudio();beep();this.remove()">${ic(I.sound,18)} Дыбыстық хабарламаны қосу үшін басыңыз</button>`:''}`;
@@ -516,5 +547,6 @@ function render(keep){const sc=keep?window.scrollY:0;
 (async()=>{render();await loadSession();if(A.user){await loadMe()}render();
   SB.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'){A.user=null;render()}else if(ev==='TOKEN_REFRESHED'&&s){A.session=s}})})();
 </script>
+<script src="crm.js"></script>
 </body>
 </html>
