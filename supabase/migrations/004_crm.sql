@@ -45,16 +45,15 @@ create trigger orders_link_crm_customer before insert on public.orders
   for each row execute function public.link_order_crm_customer();
 
 -- Қолданыстағы тапсырыстарға телефон бойынша клиент жазбасын қосу.
-with order_customers as (
-  insert into public.customers(store_id, full_name, phone, user_id, source)
-  select distinct on (o.store_id, btrim(o.customer_phone))
-    o.store_id, coalesce(nullif(btrim(o.customer_name), ''), 'Клиент'), btrim(o.customer_phone), o.customer_id, 'ONLINE'
-  from public.orders o
-  where nullif(btrim(o.customer_phone), '') is not null
-  order by o.store_id, btrim(o.customer_phone), o.created_at desc
-  on conflict (store_id, phone) do nothing
-  returning id, store_id, phone
-)
+insert into public.customers(store_id, full_name, phone, user_id, source)
+select distinct on (o.store_id, btrim(o.customer_phone))
+  o.store_id, coalesce(nullif(btrim(o.customer_name), ''), 'Клиент'), btrim(o.customer_phone), o.customer_id, 'ONLINE'
+from public.orders o
+where nullif(btrim(o.customer_phone), '') is not null
+order by o.store_id, btrim(o.customer_phone), o.created_at desc
+on conflict (store_id, phone) do nothing;
+
+-- Бөлек сұраныс: бір statement ішінде CTE қосқан жолдар көрінбейді.
 update public.orders o set crm_customer_id = c.id
 from public.customers c
 where o.crm_customer_id is null and c.store_id = o.store_id and c.phone = btrim(o.customer_phone)
