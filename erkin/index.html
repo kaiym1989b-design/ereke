@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Еркін Қайрат · EREKE</title>
+<meta name="description" content="EREKE табиғи сүт өнімдері дүкенінің иесі Еркін Қайрат. Ұзынағаш, Жамбыл ауданы. Қымыз, шұбат, құрт, бал — ERKE MD онлайн дүкенінде.">
+<meta name="theme-color" content="#0C0A07">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Еркін Қайрат · EREKE табиғи сүт өнімдері">
+<meta property="og:description" content="EREKE табиғи сүт өнімдері дүкенінің иесі Еркін Қайрат. Ұзынағаш, Жамбыл ауданы. Қымыз, шұбат, құрт, бал — ERKE MD онлайн дүкенінде.">
+<meta property="og:image" content="https://ereke.vercel.app/erkin/erkin-qairat.jpg">
+<meta property="og:url" content="https://ereke.vercel.app/erkin/">
+<link rel="icon" href="../img/icon-192.png">
+<style>html,body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: журнал мұқабасы → деректер → профиль мақаласы → ассортимент → ERKE MD шақыруы → байланыс және мекенжай. Бір ғана қараңғы әлем: EREKE логотипінің қара-алтын түсі. */
+:root{
+  --ink:#0C0A07;
+  --panel:#15120D;
+  --panel-2:#1C1811;
+  --line:#3A3122;
+  --gold:#C99A3E;
+  --gold-hi:#F3D99A;
+  --gold-deep:#8E6A26;
+  --paper:#F1EADC;
+  --mute:#A79B85;
+  --steppe:#2E9BA8;
+  --wa:#25D366;
+  --foil:linear-gradient(100deg,#8E6A26 0%,#F3D99A 28%,#C99A3E 52%,#FFF1C8 70%,#B88A33 100%);
+  --f-display:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font:16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 75% -10%,rgba(201,154,62,.13),transparent 60%),radial-gradient(900px 500px at -10% 40%,rgba(201,154,62,.06),transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--gold-hi);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.eyebrow{font:500 11.5px/1 var(--f-data);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.6}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:2px;font:600 14px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-gold{background:var(--foil);color:#1A1307;box-shadow:0 10px 30px rgba(201,154,62,.25)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(201,154,62,.35)}
+.btn-line{border-color:var(--gold);color:var(--gold-hi);background:transparent}
+.btn-line:hover{background:rgba(201,154,62,.08)}
+.btn-wa{background:var(--wa);color:#06260F}
+.btn-wa:hover{transform:translateY(-1px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.plate .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.plate b{font:700 20px/1 var(--f-display);letter-spacing:.36em;text-transform:uppercase}
+.plate nav{display:flex;gap:22px;flex-wrap:wrap;font:500 12px/1 var(--f-data);letter-spacing:.12em;text-transform:uppercase}
+.plate nav a{color:var(--mute);text-decoration:none}.plate nav a:hover{color:var(--gold-hi)}
+
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding-block:48px 72px}
+.portrait{position:relative;margin:0;padding:12px;background:linear-gradient(160deg,rgba(243,217,154,.5),rgba(142,106,38,.15) 40%,rgba(243,217,154,.35))}
+.portrait img{display:block;width:100%;height:auto;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+.portrait figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(12,10,7,.88));font:500 11px/1.4 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.cover h1{font:600 clamp(58px,8.4vw,112px)/.9 var(--f-display);letter-spacing:-.01em;margin:22px 0 22px;text-wrap:balance}
+.cover h1 em{font-style:italic;font-weight:500}
+.role{font:500 15px/1.5 var(--f-body);padding-left:16px;border-left:2px solid var(--gold);margin:0 0 26px}
+.dek{font:500 italic 26px/1.38 var(--f-display);opacity:.94;max-width:30ch;margin:0 0 34px;text-wrap:balance}
+
+.facts{border-block:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--ink))}
+.facts dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
+.facts div{padding:26px 20px;border-left:1px solid var(--line);min-width:0}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts dt{font:500 10.5px/1.3 var(--f-data);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.facts dd{margin:0;font:600 20px/1.25 var(--f-display)}
+.facts dd small{display:block;font:400 12.5px/1.45 var(--f-body);color:var(--mute);margin-top:5px}
+
+.story .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;padding-block:96px 48px}
+.story aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start}
+.story aside p{font:500 13px/1.55 var(--f-data);color:var(--mute);margin:14px 0 0}
+.story article{max-width:66ch}
+.story h2{font:600 clamp(36px,4.6vw,52px)/1.04 var(--f-display);margin:0 0 30px;text-wrap:balance}
+.story article>p{margin:0 0 22px;font-size:17px}
+.story article>p:first-of-type::first-letter{font:700 84px/.8 var(--f-display);float:left;padding:8px 14px 0 0;color:var(--gold-hi)}
+.pull{margin:44px 0;padding:6px 0 6px 28px;border-left:2px solid var(--steppe);font:500 italic 30px/1.3 var(--f-display);color:var(--gold-hi);text-wrap:balance}
+
+.range .wrap{padding-block:48px 96px}
+.range header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:20px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.range h2{font:600 clamp(34px,4.2vw,48px)/1 var(--f-display);margin:12px 0 0}
+.range header p{margin:0;color:var(--mute);max-width:42ch;font-size:14.5px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{font:500 10.5px/1 var(--f-data);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:left;padding:18px 12px 12px;border-bottom:1px solid var(--line)}
+td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font:600 22px/1.2 var(--f-display);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-data);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ex{color:var(--mute)}
+tr:hover td{background:rgba(201,154,62,.05)}
+
+.invite{border-block:1px solid var(--line);background:radial-gradient(800px 380px at 50% 0%,rgba(201,154,62,.16),transparent 70%),var(--panel)}
+.invite .wrap{padding-block:96px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.invite h2{font:600 clamp(40px,5.6vw,72px)/1 var(--f-display);margin:0;max-width:18ch;text-wrap:balance}
+.invite p{margin:0;max-width:52ch;opacity:.9;font-size:17px}
+.invite ul{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:500 12px/1.4 var(--f-data);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
+.invite .btns{justify-content:center}
+
+.contact .wrap{padding-block:96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.contact .wrap>div{min-width:0}
+.contact h2{font:600 clamp(34px,4.2vw,48px)/1.04 var(--f-display);margin:12px 0 26px}
+.addr{font:500 24px/1.4 var(--f-display);margin:0 0 20px}
+.addr small{display:block;font:400 14.5px/1.55 var(--f-body);color:var(--mute);margin-top:8px}
+.mapcard{border:1px solid var(--line);background:var(--panel-2);padding:22px;display:grid;gap:18px}
+.mapcard svg.map{width:100%;height:auto;display:block}
+.mapcard .note{font:500 12px/1.5 var(--f-data);color:var(--mute);margin:0}
+.lines{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.ln{display:flex;align-items:center;gap:16px;padding:20px;background:var(--ink);min-width:0;flex-wrap:wrap}
+.ln .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--gold-deep)}
+.ln .ic svg{width:22px;height:22px}
+.ln .tx{flex:1;min-width:160px}
+.ln .tx b{display:block;font:600 22px/1.2 var(--f-display);letter-spacing:.02em}
+.ln .tx span{font:500 11px/1.4 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.copy{height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 11px/1 var(--f-data);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.copy:hover{color:var(--gold-hi);border-color:var(--gold-deep)}
+.ln a.go{font:500 12px/1 var(--f-data);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 14px;border:1px solid var(--gold-deep);border-radius:2px}
+
+footer .wrap{padding-block:34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 12px/1.5 var(--f-data);color:var(--mute);border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .cover .wrap{grid-template-columns:1fr;gap:40px;padding-block:28px 56px}
+  .facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .facts div:nth-child(-n+2){border-top:0}
+  .facts div:last-child{grid-column:1/-1}
+  .story .wrap{grid-template-columns:1fr;gap:20px;padding-block:64px 24px}
+  .story aside{position:static}
+  .contact .wrap{grid-template-columns:1fr;padding-block:72px}
+  .plate nav{display:none}
+  .btns .btn{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .portrait{animation:rise 1s ease-out both}
+  @keyframes rise{from{transform:translateY(16px)}to{transform:none}}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.22 8.22 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23a7.4 7.4 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 3h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 5 5l1.4-2.3L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.77.11V9.75a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.69 5.69V9.01a7.33 7.33 0 0 0 4.29 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+</svg>
+
+<div class="plate"><div class="wrap"><b class="foil">Іскер · Портрет</b>
+  <nav aria-label="Бөлімдер"><a href="#profil">Профиль</a><a href="#assortiment">Ассортимент</a><a href="#dukenge">Дүкен</a><a href="#bailanys">Байланыс</a></nav></div></div>
+<div class="wrap"><div class="rule"></div></div>
+
+<section class="cover"><div class="wrap">
+  <figure class="portrait">
+    <img src="erkin-qairat.jpg" alt="Еркін Қайрат EREKE логотипі мен Қазақстан туы бар кабинетте, жұмыс үстелінде отыр" width="987" height="1500">
+    <figcaption>EREKE · Табиғи сүт өнімдері</figcaption>
+  </figure>
+  <div>
+    <span class="eyebrow">Тамақ өнімдері · Онлайн сауда</span>
+    <h1><span class="foil">Еркін</span><br><em class="foil">Қайрат</em></h1>
+    <p class="role">EREKE M&amp;D табиғи сүт өнімдері дүкенінің иесі және директоры</p>
+    <p class="dek">Ұзынағаштан табиғи сүт өнімдері мен қазақы дастарқанды онлайнға шығарған кәсіпкер.</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="https://ereke.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-bag"/></svg>Дүкенге кіру</a>
+      <a class="btn btn-line" href="#bailanys">Байланыс</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="facts"><div class="wrap"><dl>
+  <div><dt>Компания</dt><dd>EREKE M&amp;D<small>табиғи сүт өнімдері дүкені</small></dd></div>
+  <div><dt>Сала</dt><dd>Табиғи өнімдер<small>сүт, құрт, бал, нан, шай</small></dd></div>
+  <div><dt>Мекенжай</dt><dd>Ұзынағаш<small>Жамбыл ауданы, Алматы облысы</small></dd></div>
+  <div><dt>Ассортимент</dt><dd>69 тауар<small>12 санат</small></dd></div>
+  <div><dt>Цифрлық жүйе</dt><dd>ERKE MD · ERKE PAY<small>онлайн дүкен және сатушы кабинеті</small></dd></div>
+</dl></div></section>
+
+<section class="story" id="profil"><div class="wrap">
+  <aside><span class="eyebrow">Профиль</span><p>Мақала EREKE M&amp;D дүкенінің деректері бойынша жазылды.</p></aside>
+  <article>
+    <h2>Қымыз бен құртты смартфонға сыйғызған дүкен</h2>
+    <p>Еркін Қайрат басқаратын EREKE M&amp;D — табиғи сүт өнімдері мен қазақтың дәстүрлі тағамдарын сататын дүкен. Сөреде қымыз, шұбат, саумал, айран мен боза, сарымай мен қаймақ, ірімшік пен сүзбе бар. Құрттың бес түрі сатылады: жарма, майлы, тұзды, тәтті және ащы. Олардың қасында тандыр нан, бауырсақ, жайма мен лағман кеспесі, қуырылған тары мен талқан, қарағай мен гүл балы тұр.</p>
+    <p>Дүкен Ұзынағаш кентінде, Байбол дүкенінің алдында орналасқан. Сатып алушы дүкенге өзі келе алады немесе ERKE MD онлайн дүкені арқылы тапсырыс береді. Жеткізу тәсілін өзі таңдайды: пошта, такси немесе дүкеннен өзі алу. Әр тауардың бетінде оның құрамы мен денсаулыққа пайдасы туралы мәлімет берілген.</p>
+    <blockquote class="pull">Ауылдың таза сүті мен дәстүрлі дәмі енді бір басу қашықтығында.</blockquote>
+    <p>12 санатта 69 тауар бар. Бағасы нан үшін 200 теңгеден басталады, ал бал, шұбат пен саумал 2 000 теңгеге дейін. Тапсырыс туралы сұрақтарға WhatsApp арқылы жауап беріледі.</p>
+  </article>
+</div></section>
+
+<section class="range" id="assortiment"><div class="wrap">
+  <header>
+    <div><span class="eyebrow">Ассортимент</span><h2>Сөредегі 12 санат</h2></div>
+    <p>Бағалар ERKE MD дүкеніндегі ағымдағы прайстан алынды, теңгемен, бір орам үшін.</p>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Санат</th><th>Мысалдар</th><th class="n">Түр саны</th><th class="n">Баға, ₸</th></tr></thead>
+    <tbody>
+      <tr><td>Сүт</td><td class="ex">Қымыз, шұбат, саумал, айран, боза</td><td class="n">5</td><td class="n">600 – 2 000</td></tr>
+      <tr><td>Сарымай</td><td class="ex">Қарын май, кілегей, қаймақ, сүзбе, ірімшік</td><td class="n">7</td><td class="n">700 – 2 000</td></tr>
+      <tr><td>Құрт</td><td class="ex">Жарма, майлы, тұзды, тәтті, ащы құрт</td><td class="n">5</td><td class="n">1 000 – 1 500</td></tr>
+      <tr><td>Бал</td><td class="ex">Қарағай, гүл, шәйір балы, май бал</td><td class="n">4</td><td class="n">1 500 – 2 000</td></tr>
+      <tr><td>Нан</td><td class="ex">Тонар нан, қатпа нан, айкүлше</td><td class="n">3</td><td class="n">200 – 300</td></tr>
+      <tr><td>Пряниктер</td><td class="ex">Бауырсақ, саңзы, чак-чак, бал пряник</td><td class="n">6</td><td class="n">800 – 1 800</td></tr>
+      <tr><td>Кеспелер</td><td class="ex">Үй кеспесі, лағман, жайма, тұшпара, манты</td><td class="n">9</td><td class="n">800 – 2 000</td></tr>
+      <tr><td>Тары-талқан</td><td class="ex">Зайсан, Жетісу тарысы, бидай мен арпа талқаны</td><td class="n">6</td><td class="n">800 – 2 000</td></tr>
+      <tr><td>Шайлар</td><td class="ex">Жапырақ шай, көк шай, Ассам, жеміс шайы</td><td class="n">5</td><td class="n">900 – 1 500</td></tr>
+      <tr><td>Сусындар</td><td class="ex">Үй компоттары, анар мен таңқурай шырыны</td><td class="n">9</td><td class="n">500 – 1 900</td></tr>
+      <tr><td>Дәмдеуіштер</td><td class="ex">Қарабұрыш, ащы бұрыш, соя соусы</td><td class="n">5</td><td class="n">400 – 1 200</td></tr>
+      <tr><td>Шекілдеуік</td><td class="ex">Қара, ақ, тұзды, қытай шекілдеуігі</td><td class="n">5</td><td class="n">350 – 900</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="invite" id="dukenge"><div class="wrap">
+  <span class="eyebrow">ERKE MD · онлайн дүкен</span>
+  <h2><span class="foil">Табиғи дәмге</span> тапсырыс беріңіз</h2>
+  <p>Қымыз бен шұбаттан бастап құрт пен балға дейін — бәрі бір қосымшада. Тауарды таңдап, жеткізу тәсілін белгілеңіз, қалғанын біз дайындаймыз.</p>
+  <ul><li>69 табиғи тауар</li><li>Пошта · такси · өзі алу</li><li>Kaspi немесе қолма-қол</li></ul>
+  <div class="btns">
+    <a class="btn btn-gold" href="https://ereke.vercel.app" target="_blank" rel="noopener"><svg><use href="#i-bag"/></svg>ERKE MD дүкеніне кіру</a>
+    <a class="btn btn-wa" href="https://wa.me/77057712337?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20EREKE%20%D1%82%D0%B0%D0%B1%D0%B8%D2%93%D0%B8%20%D1%81%D2%AF%D1%82%20%D3%A9%D0%BD%D1%96%D0%BC%D0%B4%D0%B5%D1%80%D1%96%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BF%D1%81%D1%8B%D1%80%D1%8B%D1%81%20%D0%B1%D0%B5%D1%80%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp-қа жазу</a>
+  </div>
+</div></section>
+
+<section class="contact" id="bailanys"><div class="wrap">
+  <div>
+    <span class="eyebrow">Мекенжай</span>
+    <h2>Дүкенге келіңіз</h2>
+    <p class="addr">EREKE табиғи сүт өнімдері дүкені<small>Алматы облысы, Жамбыл ауданы, Ұзынағаш кенті. Байбол дүкенінің (Жамбыл көшесі, 8/1) алдында.</small></p>
+    <div class="mapcard">
+      <svg class="map" viewBox="0 0 520 260" role="img" aria-label="Схема: EREKE дүкені Жамбыл көшесінде, Байбол дүкенінің алдында">
+        <rect width="520" height="260" fill="#15120D"/>
+        <g stroke="#2A241A" stroke-width="1"><path d="M0 52H520M0 236H520M96 0V260M440 0V260"/></g>
+        <rect x="0" y="112" width="520" height="36" fill="#221D15"/>
+        <path d="M0 130H520" stroke="#3A3122" stroke-width="1.5" stroke-dasharray="10 10"/>
+        <text x="300" y="104" fill="#A79B85" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="1.5">ЖАМБЫЛ КӨШЕСІ</text>
+        <rect x="250" y="160" width="150" height="62" fill="#1C1811" stroke="#3A3122"/>
+        <text x="325" y="188" text-anchor="middle" fill="#A79B85" font-family="Inter,sans-serif" font-size="13" font-weight="600">Байбол</text>
+        <text x="325" y="206" text-anchor="middle" fill="#6F6655" font-family="JetBrains Mono,monospace" font-size="10">Жамбыл, 8/1</text>
+        <rect x="116" y="160" width="120" height="62" fill="#2A2112" stroke="#C99A3E" stroke-width="1.5"/>
+        <text x="176" y="188" text-anchor="middle" fill="#F3D99A" font-family="Cormorant Garamond,serif" font-size="19" font-weight="700" letter-spacing="2">EREKE</text>
+        <text x="176" y="206" text-anchor="middle" fill="#C99A3E" font-family="JetBrains Mono,monospace" font-size="9.5">сүт өнімдері</text>
+        <g transform="translate(160 62)"><path d="M16 0a16 16 0 0 1 16 16c0 12-16 28-16 28S0 28 0 16A16 16 0 0 1 16 0Z" fill="#C99A3E"/><circle cx="16" cy="16" r="6" fill="#15120D"/></g>
+      </svg>
+      <div class="btns"><a class="btn btn-gold" href="https://2gis.kz/almaty/geo/70000001118426658/76.301737,43.221719" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>2ГИС-те ашу</a></div>
+      <p class="note">2ГИС-те дүкен тұрған ғимарат белгіленіп ашылады (43.221719, 76.301737). Схема шамамен салынған.</p>
+    </div>
+  </div>
+  <div>
+    <span class="eyebrow">Байланыс</span>
+    <h2>Хабарласыңыз</h2>
+    <div class="lines">
+      <div class="ln"><span class="ic" style="color:var(--wa);border-color:var(--wa)"><svg><use href="#i-wa"/></svg></span><span class="tx"><span>WhatsApp</span><b>+7 705 771 23 37</b></span><a class="go" href="https://wa.me/77057712337?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20EREKE%20%D1%82%D0%B0%D0%B1%D0%B8%D2%93%D0%B8%20%D1%81%D2%AF%D1%82%20%D3%A9%D0%BD%D1%96%D0%BC%D0%B4%D0%B5%D1%80%D1%96%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BF%D1%81%D1%8B%D1%80%D1%8B%D1%81%20%D0%B1%D0%B5%D1%80%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener">Жазу</a></div>
+      <div class="ln"><span class="ic" style="color:var(--gold-hi)"><svg><use href="#i-tel"/></svg></span><span class="tx"><span>Телефон</span><b>8 705 771 23 37</b></span><button class="copy" type="button" data-copy="87057712337">Көшіру</button></div>
+      <div class="ln"><span class="ic" style="color:var(--paper)"><svg><use href="#i-tt"/></svg></span><span class="tx"><span>TikTok</span><b>@erkin.kayrat87</b></span><a class="go" href="https://www.tiktok.com/@erkin.kayrat87" target="_blank" rel="noopener">Ашу</a></div>
+      <div class="ln"><span class="ic" style="color:var(--gold-hi)"><svg><use href="#i-bag"/></svg></span><span class="tx"><span>Онлайн дүкен</span><b>ereke.vercel.app</b></span><a class="go" href="https://ereke.vercel.app" target="_blank" rel="noopener">Кіру</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Еркін Қайрат · EREKE M&amp;D · Ұзынағаш</span><span>Іскер · Портрет</span></div></footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.dataset.copy;function done(){b.textContent='Көшірілді';setTimeout(function(){b.textContent='Көшіру'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('.tx b'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(sel)}else sel();
+})});
+</script>
+
+</body>
+</html>
