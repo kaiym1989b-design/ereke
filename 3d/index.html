@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EREKE M&D — Еркін Қайрат · табиғи өнімдер дүкені</title>
+<meta name="description" content="EREKE M&D — Ұзынағаштағы табиғи сүт өнімдері мен қазақы тағамдар дүкені. Қымыз, шұбат, құрт, бал, сарымай, тонар нан.">
+<meta property="og:title" content="EREKE M&D — табиғи дәм, денсаулық кепілі">
+<meta property="og:image" content="assets/erkin-qairat.webp">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#061211}
+a{color:#EAF3F0}a:hover{color:#6FE3C9}
+.herobg{background-image:url(assets/hero-bg.webp);background-size:cover;background-position:center 60%}
+@keyframes ring{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(-360deg)}}
+@keyframes coin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.foil{background:linear-gradient(100deg,#8E6A26 0%,#F3D99A 28%,#C99A3E 52%,#FFF1C8 70%,#B88A33 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes sway{0%,100%{transform:rotateY(-10deg) rotateX(4deg)}50%{transform:rotateY(8deg) rotateX(-2deg) translateY(-10px)}}
+@keyframes ripple{from{transform:scale(.4)}to{transform:scale(2.6);opacity:0}}
+@keyframes drop{0%{transform:translateY(0)}50%{transform:translateY(-16px)}100%{transform:translateY(0);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.ringwrap:hover .ring,.belt:hover .track{animation-play-state:paused}
+.rc{transition:transform .3s}.rc:hover{transform:scale(1.06)}
+.pc{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.pc:hover{transform:perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-10px);border-color:#6FE3C9!important;box-shadow:0 30px 60px -20px rgba(111,227,201,.45)}
+.pc:hover .add{background:#6FE3C9!important;color:#061211!important;border-color:#6FE3C9!important}
+.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px -6px currentColor}
+@media (max-width:860px){.two{grid-template-columns:1fr!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.navl{display:none!important}.big{font-size:54px!important}#erkin,#bailanys{padding:56px 22px!important}.stage{height:420px!important}.inner{transform:scale(.62)}.ringwrap{transform:scale(.62)}}
+</style>
+<style>html{scroll-behavior:smooth}#app:empty{min-height:100vh;background:#050505}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { html, render, Component } from 'https://esm.sh/htm@3.1.1/preact/standalone';
+class App extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { ps: [0, 0, 0, 0], sel: 0, filter: 'all', bag: 0 };
+    this.secs = [null, null, null, null];
+    this.refs3 = [0, 1, 2, 3].map((i) => (el) => { this.secs[i] = el; });
+    this.onScroll = () => {
+      const ps = this.state.ps.slice();
+      let ch = false;
+      this.secs.forEach((el, i) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (76 - r.top) / (r.height - 760)));
+        if (Math.abs(p - ps[i]) > 0.003) { ps[i] = p; ch = true; }
+      });
+      if (ch) this.setState({ ps });
+    };
+  }
+  componentDidMount() { document.addEventListener('scroll', this.onScroll, true); this.onScroll(); }
+  componentWillUnmount() { document.removeEventListener('scroll', this.onScroll, true); }
+  setP(i, v) { const ps = this.state.ps.slice(); ps[i] = v; this.setState({ ps }); }
+  renderVals() {
+    const s = this.state;
+    const B = '';
+    const P = [
+      { id: 'qymyz', n: 'Қымыз', s: '1 л', pr: 1800, g: 'milk', cat: 'СҮТ', ph: 'assets/ph-qymyz.webp', cut: 'assets/cut-qymyz.webp', glow: '#6FE3C9', d: 'Бие сүтінен ашытылған сусын — даланың шипалы дәмі.' },
+      { id: 'shubat', n: 'Шұбат', s: '1 л', pr: 2000, g: 'milk', cat: 'СҮТ', ph: 'assets/ph-shubat.webp' },
+      { id: 'saumal', n: 'Саумал', s: '1 л', pr: 2000, g: 'milk', cat: 'СҮТ', ph: 'assets/ph-saumal.webp' },
+      { id: 'airan', n: 'Айран', s: '1 л', pr: 600, g: 'milk', cat: 'СҮТ', ph: 'assets/ph-airan.webp' },
+      { id: 'maily-qurt', n: 'Майлы құрт', s: '250 г', pr: 1500, g: 'qurt', cat: 'ҚҰРТ', ph: 'assets/ph-maily-qurt.webp' },
+      { id: 'tuzdy-qurt', n: 'Тұзды құрт', s: '250 г', pr: 1000, g: 'qurt', cat: 'ҚҰРТ', ph: 'assets/ph-tuzdy-qurt.webp' },
+      { id: 'irimshik', n: 'Ірімшік', s: '250 г', pr: 1500, g: 'qurt', cat: 'САРЫМАЙ', ph: 'assets/ph-irimshik.webp', cut: 'assets/cut-irimshik.webp' },
+      { id: 'qaryn-mai', n: 'Қарын май', s: '500 г', pr: 2000, g: 'qurt', cat: 'САРЫМАЙ', ph: 'assets/ph-qaryn-mai.webp', cut: 'assets/cut-qaryn-mai.webp' },
+      { id: 'qaimaq', n: 'Қаймақ', s: '400 г', pr: 900, g: 'qurt', cat: 'САРЫМАЙ', ph: 'assets/ph-qaimaq.webp' },
+      { id: 'gul-baly', n: 'Гүл балы', s: '250 г', pr: 1500, g: 'bal', cat: 'БАЛ', ph: 'assets/ph-gul-baly.webp', cut: 'assets/cut-gul-baly.webp', glow: '#FFA63D', d: 'Дала гүлдерінен жиналған хош иісті, жұмсақ бал.' },
+      { id: 'qaragai-baly', n: 'Қарағай балы', s: '250 г', pr: 2000, g: 'bal', cat: 'БАЛ', ph: 'assets/ph-qaragai-baly.webp', cut: 'assets/cut-qaragai-baly.webp' },
+      { id: 'chak-chak', n: 'Чак-чак', s: '500 г', pr: 1800, g: 'bal', cat: 'ТӘТТІ', ph: 'assets/ph-chak-chak.webp', cut: 'assets/cut-chak-chak.webp' },
+      { id: 'tonar-nan', n: 'Тонар нан', s: '1 дана', pr: 250, g: 'nan', cat: 'НАН', ph: 'assets/ph-tonar-nan.webp', cut: 'assets/cut-tonar-nan.webp' },
+      { id: 'aikulshe', n: 'Айкүлше', s: '1 дана', pr: 200, g: 'nan', cat: 'НАН', ph: 'assets/ph-aikulshe.webp', cut: 'assets/cut-aikulshe.webp' },
+      { id: 'kunzhitti-bauyrsaq', n: 'Күнжітті бауырсақ', s: '500 г', pr: 1200, g: 'nan', cat: 'НАН', ph: 'assets/ph-kunzhitti-bauyrsaq.webp', cut: 'assets/cut-kunzhitti-bauyrsaq.webp' },
+      { id: 'zhapyraq-shai', n: 'Жапырақ шай', s: '250 г', pr: 1500, g: 'shai', cat: 'ШАЙ', ph: 'assets/ph-zhapyraq-shai.webp', cut: 'assets/cut-zhapyraq-shai.webp', glow: '#7CF07A', d: 'Ірі жапырақты қара шай. Қою дәмі — дастарқанның сәні.' },
+      { id: 'kok-shai', n: 'Көк шай', s: '100 г', pr: 900, g: 'shai', cat: 'ШАЙ', ph: 'assets/ph-kok-shai.webp', cut: 'assets/cut-kok-shai.webp' },
+      { id: 'anar-shyryny', n: 'Анар шырыны', s: '1 л', pr: 1900, g: 'shai', cat: 'СУСЫН', ph: 'assets/ph-anar-shyryny.webp', cut: 'assets/cut-anar-shyryny.webp', glow: '#FF4D6D', d: '100% анар шырыны — табиғи, тәтті-қышқыл, күш беретін сусын.' },
+      { id: 'zaisan-tarysy', n: 'Зайсан тарысы', s: '1 кг', pr: 2000, g: 'other', cat: 'ТАРЫ', ph: 'assets/ph-zaisan-tarysy.webp', cut: 'assets/cut-zaisan-tarysy.webp' },
+      { id: 'manty', n: 'Манты', s: '1 кг', pr: 2000, g: 'other', cat: 'КЕСПЕ', ph: 'assets/ph-manty.webp', cut: 'assets/cut-manty.webp' }
+    ];
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    const add = () => this.setState({ bag: this.state.bag + 1 });
+    const L = P.map((p) => ({ ...p, ph: B + p.ph, cut: p.cut ? B + p.cut : '', price: fmt(p.pr), add }));
+    const by = (id) => L.find((p) => p.id === id);
+
+    const ringIds = ['qymyz', 'gul-baly', 'tonar-nan', 'irimshik', 'zhapyraq-shai', 'chak-chak', 'qaryn-mai', 'anar-shyryny', 'kunzhitti-bauyrsaq', 'manty'];
+    const ringCards = ringIds.map((id, i) => ({ ...by(id), tf: 'rotateY(' + (i * 36) + 'deg) translateZ(330px)' }));
+    const a10 = L.slice(0, 10), b10 = L.slice(10);
+
+    const cl = (v) => Math.min(1, Math.max(0, v));
+    const E = (p, a, b) => { const t = cl((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const f = (n) => n.toFixed(1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const mk = (i, p, names, jumps, accent, texts, on, off, idle) => {
+      const ci = Math.min(3, Math.floor(p * 4));
+      return {
+        ...texts[ci], frame: Math.round(p * 240),
+        tabs: names.map((n, k) => ({ name: n, line: k <= ci ? accent : (idle || '#3A3A2A'), color: k === ci ? (on || '#F6F1E6') : (off || '#A9B3A6'), go: () => this.setP(i, jumps[k]) }))
+      };
+    };
+
+    // Бал
+    const hp = s.ps[0];
+    const lo = E(hp, 0.04, 0.2) * (1 - E(hp, 0.9, 1));
+    const d1 = E(hp, 0.2, 0.4), d2 = E(hp, 0.45, 0.6), d3 = E(hp, 0.86, 0.96);
+    const ty = -80 + 410 * d1 - 180 * d2 - 270 * d3;
+    const dx = 40 * d2 * (1 - d3), dr = 12 * d2 * (1 - d3);
+    const sop = E(hp, 0.6, 0.63) * (1 - E(hp, 0.84, 0.9));
+    const pool = E(hp, 0.64, 0.86) * (1 - E(hp, 0.95, 1));
+    const tx = 400 + dx, tY = ty + 16;
+    const hz = {
+      ...mk(0, hp, ['01 · ҚАҚПАҚ', '02 · БАТЫРУ', '03 · ҚҰЮ', '04 · ДАЙЫН'], [0.12, 0.35, 0.7, 0.99], '#FFB547', [
+        { label: 'БАЛ · 01 · АШЫЛУ', t1: 'Қақпағы', t2: 'ашылды.', desc: 'Дала гүлдерінен жиналған табиғи бал. Төмен айналдырыңыз — бал қасығы банкаға түседі.' },
+        { label: 'БАЛ · 02 · БАТЫРУ', t1: 'Бал қасығы', t2: 'балға батты.', desc: 'Қою, мөлдір бал ағаш қасықты баяу орап алады.' },
+        { label: 'БАЛ · 03 · ҚҰЮ', t1: 'Алтын жіппен', t2: 'құйылады.', desc: 'Бал жіңішке алтын ағынмен қайтадан банкаға төгіледі.' },
+        { label: 'БАЛ · 04 · ДАЙЫН', t1: 'Дастарқанға', t2: 'дайын.', desc: 'Қақпағы жабылды — бал тапсырысқа дайын.' }
+      ]),
+      lid: 'translate(' + f(210 * lo) + 'px, ' + f(-170 * lo) + 'px) rotate(' + f(-32 * lo) + 'deg)',
+      dip: 'translate(' + f(dx) + 'px, ' + f(ty - 295) + 'px) rotate(' + f(dr) + 'deg)',
+      coat: E(hp, 0.36, 0.42).toFixed(2),
+      path: 'M ' + f(tx) + ' ' + f(tY) + ' C ' + f(tx) + ' ' + f(tY + 70) + ', 401 205, 400 254',
+      off: f(700 * (1 - E(hp, 0.6, 0.72))), sop: sop.toFixed(2), hop: (sop * 0.9).toFixed(2),
+      prx: f(36 * pool), pry: f(7 * pool), prh: f(16 * pool)
+    };
+
+    // Құрт
+    const kp = s.ps[1];
+    const ap = E(kp, 0.1, 0.42) * (1 - E(kp, 0.76, 0.96));
+    const K = ['assets/k1.webp', 'assets/k2.webp', 'assets/k3.webp', 'assets/k4.webp', 'assets/k5.webp', 'assets/k6.webp', 'assets/k7.webp'];
+    const KB = [
+      [3, 300, 340, 125, -280, -120, -30, 1, -0.1], [4, 500, 335, 120, 300, -110, 45, 1, -0.05],
+      [2, 350, 262, 110, -150, -220, 30, 1, -0.15], [1, 455, 258, 110, 170, -230, -35, 1, -0.1],
+      [4, 240, 382, 95, -360, -40, 50, 1, 0], [5, 560, 380, 95, 360, -60, -45, 1, 0],
+      [2, 400, 330, 145, 0, -240, 20, 2, 0.15], [3, 470, 342, 110, 230, -10, 25, 2, 0.05],
+      [6, 250, 442, 105, -330, 30, 60, 2, 0.2], [0, 545, 450, 105, 330, 10, -50, 2, 0.1],
+      [0, 330, 420, 150, -300, 120, -40, 3, 0.25], [1, 470, 420, 145, 290, 140, 35, 3, 0.3],
+      [5, 400, 452, 120, 40, 190, -25, 4, 0.45], [6, 425, 480, 100, 120, 230, 40, 5, 0.5]
+    ];
+    const kz = {
+      ...mk(1, kp, ['01 · ҮЙІНДІ', '02 · ШАШЫЛУ', '03 · ТҮРЛЕРІ', '04 · ЖИНАЛУ'], [0.05, 0.3, 0.55, 0.99], '#8A6A2B', [
+        { label: 'ҚҰРТ · 01 · ҮЙІНДІ', t1: 'Құрт', t2: 'үйіндісі.', desc: 'Майлы құрт пен тұзды құрт — қазақтың ежелгі дәмі. Айналдырыңыз — құрттар шашылады.' },
+        { label: 'ҚҰРТ · 02 · ШАШЫЛУ', t1: 'Бөлек-бөлек', t2: 'шашылды.', desc: 'Әр құрт қолмен жасалып, күнге кептірілген.' },
+        { label: 'ҚҰРТ · 03 · ТҮРЛЕРІ', t1: 'Майлы ма,', t2: 'тұзды ма?', desc: 'Майлы құрт — жұмсақ, тұзды құрт — дәстүрлі дәм. Қайсысы ұнайды?' },
+        { label: 'ҚҰРТ · 04 · ЖИНАЛУ', t1: 'Қайта', t2: 'жиналды.', desc: 'Құрттар орнына оралды — тапсырысқа дайын.' }
+      ], '#1E2A22', '#5E6B62', '#D8CCB4'),
+      balls: KB.map((k) => ({ src: B + K[k[0]], x: k[1] + 'px', y: k[2] + 'px', w: k[3] + 'px', z: k[7],
+        tf: 'translate(-50%, -50%) translate(' + f(k[4] * ap) + 'px, ' + f(k[5] * ap) + 'px) rotate(' + f(k[6] * ap) + 'deg) scale(' + (1 + k[8] * ap).toFixed(3) + ')' })),
+      crumbs: Array.from({ length: 18 }, (_, i) => { const an = i * 20 * Math.PI / 180, R = 140 + (i * 37) % 170; return { x: f(400 + Math.cos(an) * 30) + 'px', y: f(370 + Math.sin(an) * 24) + 'px', s: (4 + (i * 3) % 6) + 'px', o: ap.toFixed(2), tf: 'translate(' + f(Math.cos(an) * R * ap) + 'px, ' + f(Math.sin(an) * R * ap) + 'px)' }; }),
+      lab: (E(kp, 0.3, 0.42) * (1 - E(kp, 0.7, 0.78))).toFixed(2)
+    };
+
+    // Сарымай
+    const bp = s.ps[2];
+    const s1 = E(bp, 0.08, 0.3), s2 = E(bp, 0.3, 0.42), s3 = E(bp, 0.45, 0.62), s4 = E(bp, 0.66, 0.8), s5 = E(bp, 0.82, 0.95);
+    let X = lerp(820, 352, s1), Y = lerp(60, 262, s1);
+    X = lerp(X, 520, s3); Y = lerp(Y, 140, s3);
+    X = lerp(X, 636, s4); Y = lerp(Y, 420, s4);
+    Y += 14 * Math.sin(Math.PI * s2);
+    const rr = -10 - 18 * s1 + 14 * s3 - 20 * s4;
+    const sc = 1 + 0.15 * s3 * (1 - s4);
+    const bread = E(bp, 0.5, 0.66);
+    const bz = {
+      ...mk(2, bp, ['01 · МАЙ', '02 · ҚАСЫҚ', '03 · НАН', '04 · ДАЙЫН'], [0.05, 0.38, 0.62, 0.99], '#F5C94A', [
+        { label: 'САРЫМАЙ · 01', t1: 'Қарын', t2: 'май.', desc: 'Қарынға құйылып сақталған нағыз сары май. Айналдырыңыз — қасық келеді.' },
+        { label: 'САРЫМАЙ · 02', t1: 'Қасықпен', t2: 'алынды.', desc: 'Жұмсақ, хош иісті сарымай күміс қасыққа ілінеді.' },
+        { label: 'САРЫМАЙ · 03', t1: 'Жаңа піскен', t2: 'тонар нанға.', desc: 'Тандырдан шыққан ыстық тонар нан күтіп тұр.' },
+        { label: 'САРЫМАЙ · 04', t1: 'Жағылды —', t2: 'ас болсын!', desc: 'Сарымай мен нан — қазақы таңғы астың ең дәмдісі.' }
+      ]),
+      sp: 'translate(' + f(X - 40) + 'px, ' + f(Y - 35) + 'px) rotate(' + f(rr) + 'deg) scale(' + sc.toFixed(3) + ')',
+      ss: (s2 * (1 - s5)).toFixed(3), dent: (s2 * 0.55).toFixed(2),
+      bo: s5.toFixed(2), bs: (0.6 + 0.4 * s5).toFixed(3), bsy: ((0.6 + 0.4 * s5) * 0.55).toFixed(3),
+      bread: bread.toFixed(2), breadTf: 'translate(0, ' + f((1 - bread) * 60) + 'px)'
+    };
+
+
+    // Сүт
+    const mp = s.ps[3];
+    const mb = E(mp, 0.08, 0.3) * (1 - E(mp, 0.8, 0.95));
+    const th = -115 * mb, Cx = lerp(640, 598, mb), Cy = lerp(330, 167, mb);
+    const rad = th * Math.PI / 180;
+    const mx = Cx + 196 * Math.sin(rad), my = Cy - 196 * Math.cos(rad);
+    const mg = E(mp, 0.3, 0.4), mend = E(mp, 0.7, 0.78);
+    const mq = E(mp, 0.55, 0.72);
+    const mz = {
+      ...mk(3, mp, ['01 · БӨТЕЛКЕ', '02 · ҚҰЮ', '03 · ҚЫМЫЗ', '04 · ДАЙЫН'], [0.04, 0.5, 0.66, 0.99], '#BFE8FF', [
+        { label: 'СҮТ · 01 · БӨТЕЛКЕ', t1: 'Таза сүт,', t2: 'ауылдан.', desc: 'Шұбат, саумал, айран — Ұзынағаштың таза сүт өнімдері. Айналдырыңыз — сүт құйылады.' },
+        { label: 'СҮТ · 02 · ҚҰЮ', t1: 'Кесеге', t2: 'құйылды.', desc: 'Ақ сүт жіңішке ағынмен ою-өрнекті кесеге толады.' },
+        { label: 'СҮТ · 03 · ҚЫМЫЗ', t1: 'Қымыз да', t2: 'дайын.', desc: 'Бие сүтінен ашытылған қымыз ағаш тостағанға ожаумен құйылады.' },
+        { label: 'СҮТ · 04 · ДАЙЫН', t1: 'Дастарқанға', t2: 'қош келдіңіз!', desc: 'Сүт пен қымыз — қазақы дастарқанның ақ батасы.' }
+      ], '#FFFFFF', '#9DB4C4', '#1C3A52'),
+      btf: 'translate(' + f(Cx - 75) + 'px, ' + f(Cy - 203) + 'px) rotate(' + f(th) + 'deg)',
+      path: 'M ' + f(mx) + ' ' + f(my) + ' Q ' + f(mx - 14) + ' ' + f(my + 110) + ', 403 433',
+      off: f(mend > 0 ? -520 * mend : 520 * (1 - mg)),
+      sop: (E(mp, 0.3, 0.32) * (1 - E(mp, 0.77, 0.79))).toFixed(2),
+      rip: (E(mp, 0.36, 0.42) * (1 - E(mp, 0.78, 0.84))).toFixed(2),
+      qo: mq.toFixed(2), qtf: 'translateX(' + f((1 - mq) * -80) + 'px)'
+    };
+
+    const featIds = ['qymyz', 'gul-baly', 'anar-shyryny', 'zhapyraq-shai'];
+    const sel = s.sel;
+    const feat = by(featIds[sel]);
+    const switcher = featIds.map((id, i) => { const p = by(id); return { ...p, bg: i === sel ? '#0F2321' : '#0B1B19', border: i === sel ? p.glow : '#16302C', pick: () => this.setState({ sel: i }) }; });
+    const fdefs = [['all', 'БАРЛЫҒЫ'], ['milk', 'СҮТ'], ['qurt', 'ҚҰРТ · МАЙ'], ['bal', 'БАЛ'], ['nan', 'НАН'], ['shai', 'ШАЙ · СУСЫН'], ['other', 'БАСҚА']];
+    const filters = fdefs.map(([id, name]) => ({ name, bg: s.filter === id ? '#1E2A22' : '#EDE5D3', color: s.filter === id ? '#F7F3EA' : '#3D4A41', pick: () => this.setState({ filter: id }) }));
+    const shown = L.filter((p) => s.filter === 'all' || p.g === s.filter);
+
+    return {
+      bag: s.bag, refBal: this.refs3[0], refQurt: this.refs3[1], refMai: this.refs3[2], refSut: this.refs3[3], mz,
+      ringCards, beltA: a10.concat(a10), beltB: b10.concat(b10),
+      hz, kz, bz,
+      feat, selNo: sel + 1, switcher,
+      prev: () => this.setState({ sel: (sel + 3) % 4 }),
+      next: () => this.setState({ sel: (sel + 1) % 4 }),
+      addFeat: add, filters, shown
+    };
+  }
+  render() { const v = this.renderVals(); return html`
+<div style="font-family: Montserrat, system-ui, sans-serif; color: #EAF3F0; background: #050505; overflow-x: clip; padding: 0 16px">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(6,18,17,.82); backdrop-filter: blur(10px); border-bottom: 1px solid #12282A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EAF3F0">
+<img src="assets/logo.png" alt="EREKE логотипі" style="width: 44px; height: 44px; border-radius: 50%" />
+<span style="font-weight: 600; font-size: 15px; letter-spacing: 4px">EREKE_M&D</span>
+</a>
+<nav class="navl" style="display: flex; gap: 36px; font-size: 12px; font-weight: 600; letter-spacing: 2px">
+<a href="#erkin" style="text-decoration: none; color: #9FB5AF">ЕРКІН</a>
+<a href="#lenta" style="text-decoration: none; color: #9FB5AF">ЛЕНТА</a>
+<a href="#sut" style="text-decoration: none; color: #9FB5AF">СҮТ</a>
+<a href="#bal" style="text-decoration: none; color: #9FB5AF">БАЛ</a>
+<a href="#qurt" style="text-decoration: none; color: #9FB5AF">ҚҰРТ</a>
+<a href="#mai" style="text-decoration: none; color: #9FB5AF">САРЫМАЙ</a>
+<a href="#coll" style="text-decoration: none; color: #9FB5AF">КОЛЛЕКЦИЯ</a>
+<a href="#shop" style="text-decoration: none; color: #9FB5AF">ДҮКЕН</a>
+<a href="#bailanys" style="text-decoration: none; color: #9FB5AF">БАЙЛАНЫС</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px">
+<a class="btn" href="https://ereke.vercel.app" style="border: 1px solid #3A5A55; color: #EAF3F0; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 2px">ТАПСЫРЫС</a>
+<span style="position: relative; display: inline-flex" aria-label="Себет">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 22px; height: 22px" fill="none" stroke="#EAF3F0" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
+<span style="position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; border-radius: 9px; background: #6FE3C9; color: #061211; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">${v.bag}</span>
+</span>
+</div>
+</div>
+</header>
+
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #0C0A07; color: #F1EADC; border: 1px solid #3A3122">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #C99A3E">01 / 10</span>
+<section id="erkin" style="position: relative; padding: 80px 64px; min-height: 760px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center" class="two">
+<div style="position: absolute; inset: 0; background: radial-gradient(900px 520px at 80% 10%, rgba(201,154,62,.22), transparent 60%)"></div>
+<div style="position: relative; animation: rise 1s ease-out both">
+<p style="margin: 0 0 22px; font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #C99A3E">— ІСКЕР · ПОРТРЕТ · EREKE M&D</p>
+<h1 class="big" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 104px; line-height: .95"><span class="foil">Еркін</span><br /><em style="font-weight: 500; color: #F1EADC">Қайрат</em></h1>
+<p style="margin: 26px 0 10px; font-size: 18px; line-height: 1.6; color: #F1EADC">EREKE M&D табиғи сүт өнімдері дүкенінің иесі және директоры.</p>
+<p style="margin: 0 0 34px; max-width: 520px; font-size: 15px; line-height: 1.7; color: #A79B85">Ұзынағаштан табиғи сүт өнімдері мен қазақы дастарқанды онлайнға шығарған кәсіпкер.</p>
+<blockquote style="margin: 0 0 36px; padding-left: 20px; border-left: 2px solid #C99A3E; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.3; color: #F3D99A">Ауылдың таза сүті мен дәстүрлі дәмі енді бір басу қашықтығында.</blockquote>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px">
+<a class="btn" href="https://ereke.vercel.app" style="background: linear-gradient(100deg,#8E6A26 0%,#F3D99A 30%,#C99A3E 55%,#FFF1C8 72%,#B88A33 100%); color: #1A1307; text-decoration: none; padding: 17px 28px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 2px">ДҮКЕНГЕ КІРУ</a>
+<a class="btn" href="https://wa.me/77057712337" style="border: 1px solid #C99A3E; color: #F3D99A; text-decoration: none; padding: 16px 26px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 2px">WHATSAPP</a>
+</div>
+<div style="display: flex; gap: 36px; flex-wrap: wrap; border-top: 1px solid #3A3122; padding-top: 24px">
+<div><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; color: #F3D99A">69</p><p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A79B85">ТАУАР</p></div>
+<div><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; color: #F3D99A">12</p><p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A79B85">САНАТ</p></div>
+<div><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; color: #F3D99A">Ұзынағаш</p><p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A79B85">ЖАМБЫЛ АУДАНЫ</p></div>
+</div>
+</div>
+<div class="tilt" style="position: relative; perspective: 1200px; display: flex; justify-content: center">
+<div class="frame" style="position: relative; width: 440px; max-width: 100%; transform: rotateY(-10deg) rotateX(4deg); transform-style: preserve-3d; animation: sway 9s ease-in-out infinite">
+<div style="position: absolute; inset: -14px; border: 1px solid #C99A3E; border-radius: 6px; transform: translateZ(-40px); opacity: .7"></div>
+<img src="assets/erkin-qairat.webp" alt="Еркін Қайрат, EREKE M&D директоры" style="width: 100%; display: block; border-radius: 4px; box-shadow: 0 50px 90px -20px rgba(0,0,0,.85), 0 0 70px rgba(201,154,62,.28)" />
+<div style="position: absolute; left: -36px; bottom: 48px; transform: translateZ(60px); background: rgba(12,10,7,.88); border: 1px solid #3A3122; border-radius: 6px; padding: 14px 18px; backdrop-filter: blur(6px)"><p style="margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #C99A3E">ДИРЕКТОР</p><p style="margin: 2px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 22px">EREKE M&D</p></div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #061211; color: #EAF3F0; border: 1px solid #16302C">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #9FB5AF">02 / 10</span>
+<section id="top" class="herobg" style="position: relative">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, #061211 0%, rgba(6,18,17,.9) 38%, rgba(6,18,17,.45) 70%, rgba(6,18,17,.7) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(6,18,17,0), #061211)"></div>
+<div class="two" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 72px 32px 110px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: center">
+<div style="animation: rise 1s ease-out both">
+<div style="perspective: 600px; margin-bottom: 28px"><img src="assets/logo.png" alt="EREKE онлайн дүкен" style="width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 0 40px rgba(232,180,80,.45); animation: coin 8s linear infinite" /></div>
+<p style="margin: 0 0 22px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #6FE3C9">— 02 · ТАБИҒИ ӨНІМДЕР ДҮКЕНІ</p>
+<h2 class="big" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 84px; line-height: 1">Табиғи дәм —<br /><em style="color: #6FE3C9; font-weight: 500">денсаулық кепілі.</em></h2>
+<p style="margin: 26px 0 38px; max-width: 470px; font-size: 16px; line-height: 1.7; color: #B8CAC4">Қымыз бен шұбат, құрт пен ірімшік, бал, тонар нан, шай — қазақы дастарқанның шынайы дәмі бір онлайн дүкенде.</p>
+<div style="display: flex; gap: 28px; align-items: center; flex-wrap: wrap">
+<a class="btn" href="https://ereke.vercel.app" style="background: #EAF3F0; color: #061211; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 2px">ДҮКЕНГЕ КІРУ →</a>
+<a href="#lenta" style="text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #B8CAC4">ТӨМЕН АЙНАЛДЫРЫҢЫЗ</a>
+</div>
+</div>
+<div class="ringwrap" style="height: 600px; perspective: 1500px; display: flex; align-items: center; justify-content: center">
+<div class="ring" style="position: relative; width: 170px; height: 220px; transform-style: preserve-3d; animation: ring 34s linear infinite">
+${(v.ringCards||[]).map((r, $index) => html`
+<div class="rc" style="position: absolute; inset: 0; transform: ${r.tf}; backface-visibility: hidden">
+<div style="width: 170px; height: 220px; border-radius: 20px; background: #FFFFFF; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(111,227,201,.35); display: flex; flex-direction: column">
+<img src=${r.ph} alt=${r.n} style="width: 170px; height: 160px; object-fit: cover" />
+<div style="padding: 8px 12px; color: #061211"><span style="display: block; font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; line-height: 1.1">${r.n}</span><span style="display: block; font-size: 11px; font-weight: 700; color: #2F6B4F">${r.price}</span></div>
+</div>
+</div>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #052524; color: #EAF3F0; border: 1px solid #14423F">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #9FD9CF">03 / 10</span>
+<section id="lenta" style="padding: 80px 0 90px">
+<div style="max-width: 1280px; margin: 0 auto 40px; padding: 0 32px">
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #6FE3C9">— 03 · ЛЕНТА</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1">Дәмдер <em style="color: #6FE3C9">лентасы.</em></h2>
+</div>
+<div class="belt" style="perspective: 1200px; padding: 30px 0">
+<div style="transform: rotateX(16deg) rotateZ(-3deg); transform-style: preserve-3d">
+<div class="track" style="display: flex; gap: 22px; width: max-content; animation: mq 46s linear infinite">
+${(v.beltA||[]).map((b, $index) => html`
+<div class="rc" style="width: 230px; flex: none; background: #0A3A38; border: 1px solid #1E5A55; border-radius: 22px; padding: 10px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.8)">
+<img src=${b.ph} alt=${b.n} style="width: 210px; height: 190px; object-fit: cover; border-radius: 14px; display: block" />
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 6px 4px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 21px">${b.n}</span><span style="font-size: 12px; font-weight: 700; color: #6FE3C9">${b.price}</span></div>
+</div>
+`)}
+</div>
+</div>
+</div>
+<div class="belt" style="perspective: 1200px; padding: 10px 0 30px">
+<div style="transform: rotateX(-14deg) rotateZ(3deg); transform-style: preserve-3d">
+<div class="track" style="display: flex; gap: 22px; width: max-content; animation: mqr 52s linear infinite">
+${(v.beltB||[]).map((b, $index) => html`
+<div class="rc" style="width: 230px; flex: none; background: #0A3A38; border: 1px solid #1E5A55; border-radius: 22px; padding: 10px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.8)">
+<img src=${b.ph} alt=${b.n} style="width: 210px; height: 190px; object-fit: cover; border-radius: 14px; display: block" />
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 6px 4px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 21px">${b.n}</span><span style="font-size: 12px; font-weight: 700; color: #6FE3C9">${b.price}</span></div>
+</div>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #0B1E2D; color: #EEF5FA; border: 1px solid #1C3A52">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #BFE8FF">04 / 10</span>
+<section id="sut" ref=${v.refSut} style="position: relative; height: 2300px">
+<div style="position: sticky; top: 76px; max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #BFE8FF">— ${v.mz.label}</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1.02">${v.mz.t1}<br /><em style="color: #BFE8FF">${v.mz.t2}</em></h2>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 1.7; color: #9DB4C4">${v.mz.desc}</p>
+<p style="margin: 28px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 28px">Шұбат · 1 л · <span style="color: #BFE8FF">2 000 ₸</span><br />Қымыз · 1 л · <span style="color: #BFE8FF">1 800 ₸</span></p>
+</div>
+<div class="stage" style="position: relative; height: 640px; overflow: hidden">
+<div class="inner" style="position: absolute; left: 50%; top: 50%; width: 800px; height: 620px; margin: -310px 0 0 -400px">
+<img src="assets/cut-qymyz.webp" alt="Ағаш тостағандағы қымыз" style="position: absolute; left: 10px; top: 300px; width: 250px; opacity: ${v.mz.qo}; transform: ${v.mz.qtf}; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55))" />
+<img src="assets/kese.webp" alt="Ою-өрнекті кесе" style="position: absolute; left: 250px; top: 380px; width: 300px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(191,232,255,.25))" />
+<svg aria-hidden="true" viewBox="0 0 800 620" style="position: absolute; left: 0; top: 0; width: 800px; height: 620px; overflow: visible">
+<ellipse cx="402" cy="434" rx="40" ry="9" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=${v.mz.rip} style="transform-origin: 402px 434px; animation: ripple 1.2s ease-out infinite"></ellipse>
+<ellipse cx="402" cy="434" rx="40" ry="9" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=${v.mz.rip} style="transform-origin: 402px 434px; animation: ripple 1.2s ease-out infinite; animation-delay: .6s"></ellipse>
+<path d=${v.mz.path} fill="none" stroke="#F7F9F8" stroke-width="13" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset=${v.mz.off} opacity=${v.mz.sop}></path>
+<path d=${v.mz.path} fill="none" stroke="#D9E6EE" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 20" opacity=${v.mz.sop} style="animation: flow .6s linear infinite"></path>
+<g opacity=${v.mz.rip} fill="#FFFFFF"><circle cx="380" cy="424" r="4" style="animation: drop 1s ease-out infinite"></circle><circle cx="424" cy="422" r="3" style="animation: drop 1s ease-out infinite; animation-delay: .4s"></circle><circle cx="400" cy="420" r="3.5" style="animation: drop 1s ease-out infinite; animation-delay: .7s"></circle></g>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: 150px; height: 406px; z-index: 5; transform-origin: 75px 203px; transform: ${v.mz.btf}; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)) drop-shadow(0 0 24px rgba(191,232,255,.25))">
+<img src="assets/bottle.webp" alt="Сүт бөтелкесі" style="width: 150px; display: block" />
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid #1C3A52">
+<p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #9DB4C4">СҮТ ФИЛЬМІ · КАДР ${v.mz.frame} / 240</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+${(v.mz.tabs||[]).map((t, $index) => html`
+<button type="button" onClick=${t.go} style="background: none; border: none; border-bottom: 2px solid ${t.line}; color: ${t.color}; padding: 12px 4px; min-width: 120px; text-align: left; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer">${t.name}</button>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #1A1005; color: #F6EBDD; border: 1px solid #3A2610">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #FFB547">05 / 10</span>
+<section id="bal" ref=${v.refBal} style="position: relative; height: 2300px">
+<div style="position: sticky; top: 76px; max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #FFB547">— ${v.hz.label}</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1.02">${v.hz.t1}<br /><em style="color: #FFB547">${v.hz.t2}</em></h2>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 1.7; color: #9FB5AF">${v.hz.desc}</p>
+<p style="margin: 28px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 30px">Гүл балы · 250 г · <span style="color: #FFB547">1 500 ₸</span></p>
+</div>
+<div class="stage" style="position: relative; height: 640px; overflow: hidden">
+<div class="inner" style="position: absolute; left: 50%; top: 50%; width: 800px; height: 620px; margin: -310px 0 0 -400px">
+<div style="position: absolute; left: 360px; top: 0; width: 80px; height: 300px; transform-origin: 40px 295px; transform: ${v.hz.dip}">
+<svg aria-hidden="true" viewBox="0 0 80 300" style="width: 80px; height: 300px; overflow: visible">
+<defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#7A4A22"></stop><stop offset=".5" stop-color="#E0B27A"></stop><stop offset="1" stop-color="#6B3E18"></stop></linearGradient><linearGradient id="hn" x1="0" x2="1"><stop offset="0" stop-color="#B05E06"></stop><stop offset=".45" stop-color="#FFC94F"></stop><stop offset="1" stop-color="#A2520A"></stop></linearGradient></defs>
+<rect x="34" y="6" width="12" height="214" rx="6" fill="url(#wd)"></rect>
+<circle cx="40" cy="9" r="9" fill="url(#wd)"></circle>
+<rect x="14" y="214" width="52" height="72" rx="22" fill="url(#wd)"></rect>
+<path d="M16 230h48M14 245h52M14 260h52M16 275h48" stroke="#5E3414" stroke-width="3"></path>
+<g opacity=${v.hz.coat}><rect x="11" y="220" width="58" height="70" rx="24" fill="url(#hn)" opacity=".93"></rect><path d="M30 288q10 22 10 26q0-6 10-26z" fill="#E8961C"></path><path d="M24 232q6-6 10 0" stroke="#FFF1C8" stroke-width="3" fill="none" stroke-linecap="round"></path></g>
+</svg>
+</div>
+<svg aria-hidden="true" viewBox="0 0 800 620" style="position: absolute; left: 0; top: 0; width: 800px; height: 620px; overflow: visible">
+<defs><linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#C46A08"></stop><stop offset=".5" stop-color="#FFC24A"></stop><stop offset="1" stop-color="#C46A08"></stop></linearGradient></defs>
+<path d=${v.hz.path} fill="none" stroke="url(#hs)" stroke-width="11" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset=${v.hz.off} opacity=${v.hz.sop}></path>
+<path d=${v.hz.path} fill="none" stroke="#FFE6A8" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 18" opacity=${v.hz.hop} style="animation: flow .7s linear infinite"></path>
+</svg>
+<img src="assets/jar-open.webp" alt="Гүл балы банкасы" style="position: absolute; left: 170px; top: 120px; width: 460px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(255,166,61,.35))" />
+<svg aria-hidden="true" viewBox="0 0 800 620" style="position: absolute; left: 0; top: 0; width: 800px; height: 620px"><ellipse cx="400" cy="248" rx=${v.hz.prx} ry=${v.hz.pry} fill="#F0A22A" opacity=".95"></ellipse><ellipse cx="396" cy="246" rx=${v.hz.prh} ry="3" fill="#FFE29A" opacity=".8"></ellipse></svg>
+<img src="assets/lid.webp" alt="Банканың қақпағы" style="position: absolute; left: 308px; top: 204px; width: 183px; transform: ${v.hz.lid}; filter: drop-shadow(0 14px 18px rgba(0,0,0,.5))" />
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid #12282A">
+<p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #9FB5AF">БАЛ ФИЛЬМІ · КАДР ${v.hz.frame} / 240</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+${(v.hz.tabs||[]).map((t, $index) => html`
+<button type="button" onClick=${t.go} style="background: none; border: none; border-bottom: 2px solid ${t.line}; color: ${t.color}; padding: 12px 4px; min-width: 120px; text-align: left; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer">${t.name}</button>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #EFE6D4; color: #1E2A22; border: 1px solid #D8CCB4">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #8A6A2B">06 / 10</span>
+<section id="qurt" ref=${v.refQurt} style="position: relative; height: 2300px">
+<div style="position: sticky; top: 76px; max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #8A6A2B">— ${v.kz.label}</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1.02">${v.kz.t1}<br /><em style="color: #8A6A2B">${v.kz.t2}</em></h2>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 1.7; color: #5E6B62">${v.kz.desc}</p>
+<p style="margin: 28px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 30px">Құрт · 250 г · <span style="color: #8A6A2B">1 000 – 1 500 ₸</span></p>
+</div>
+<div class="stage" style="position: relative; height: 640px; overflow: hidden">
+<div class="inner" style="position: absolute; left: 50%; top: 50%; width: 800px; height: 620px; margin: -310px 0 0 -400px">
+${(v.kz.crumbs||[]).map((c, $index) => html`
+<span style="position: absolute; left: ${c.x}; top: ${c.y}; width: ${c.s}; height: ${c.s}; border-radius: 50%; background: #C9B27A; opacity: ${c.o}; transform: ${c.tf}"></span>
+`)}
+${(v.kz.balls||[]).map((b, $index) => html`
+<img src=${b.src} alt="Құрт" style="position: absolute; left: ${b.x}; top: ${b.y}; width: ${b.w}; z-index: ${b.z}; transform: ${b.tf}; filter: drop-shadow(0 18px 22px rgba(60,40,10,.35))" />
+`)}
+<span style="position: absolute; left: 70px; top: 90px; z-index: 30; opacity: ${v.kz.lab}; border: 1px solid #1E2A22; background: #1E2A22; color: #F7F3EA; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px">МАЙЛЫ ҚҰРТ · 1 500 ₸</span>
+<span style="position: absolute; left: 560px; top: 520px; z-index: 30; opacity: ${v.kz.lab}; border: 1px solid #1E2A22; background: #1E2A22; color: #F7F3EA; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px">ТҰЗДЫ ҚҰРТ · 1 000 ₸</span>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid #D8CCB4">
+<p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #5E6B62">ҚҰРТ ФИЛЬМІ · КАДР ${v.kz.frame} / 240</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+${(v.kz.tabs||[]).map((t, $index) => html`
+<button type="button" onClick=${t.go} style="background: none; border: none; border-bottom: 2px solid ${t.line}; color: ${t.color}; padding: 12px 4px; min-width: 120px; text-align: left; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer">${t.name}</button>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #14180A; color: #F3F0DC; border: 1px solid #2C3314">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #F5C94A">07 / 10</span>
+<section id="mai" ref=${v.refMai} style="position: relative; height: 2300px">
+<div style="position: sticky; top: 76px; max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<div class="two" style="display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: center">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #F5C94A">— ${v.bz.label}</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 64px; line-height: 1.02">${v.bz.t1}<br /><em style="color: #F5C94A">${v.bz.t2}</em></h2>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 1.7; color: #9FB5AF">${v.bz.desc}</p>
+<p style="margin: 28px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 30px">Қарын май · 500 г · <span style="color: #F5C94A">2 000 ₸</span></p>
+</div>
+<div class="stage" style="position: relative; height: 640px; overflow: hidden">
+<div class="inner" style="position: absolute; left: 50%; top: 50%; width: 800px; height: 620px; margin: -310px 0 0 -400px">
+<img src="assets/cut-qaryn-mai.webp" alt="Қарын май" style="position: absolute; left: 90px; top: 130px; width: 370px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(245,201,74,.3))" />
+<span style="position: absolute; left: 322px; top: 252px; width: 54px; height: 26px; border-radius: 50%; background: #C99412; opacity: ${v.bz.dent}; filter: blur(2px)"></span>
+<img src="assets/cut-tonar-nan.webp" alt="Тонар нан" style="position: absolute; left: 500px; top: 330px; width: 270px; opacity: ${v.bz.bread}; transform: ${v.bz.breadTf}; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55))" />
+<img src="assets/butter.webp" alt="" style="position: absolute; left: 578px; top: 410px; width: 116px; opacity: ${v.bz.bo}; transform: scale(${v.bz.bs}, ${v.bz.bsy})" />
+<div style="position: absolute; left: 0; top: 0; width: 260px; height: 70px; z-index: 5; transform-origin: 40px 35px; transform: ${v.bz.sp}; filter: drop-shadow(0 16px 18px rgba(0,0,0,.5))">
+<svg aria-hidden="true" viewBox="0 0 260 70" style="width: 260px; height: 70px; overflow: visible">
+<defs><linearGradient id="sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F9FA"></stop><stop offset=".55" stop-color="#94A1A7"></stop><stop offset="1" stop-color="#E1E7EA"></stop></linearGradient></defs>
+<path d="M74 29 L246 24 Q258 35 246 46 L74 41 Z" fill="url(#sv)" stroke="#6F7B80" stroke-width="1.2"></path>
+<ellipse cx="40" cy="35" rx="38" ry="25" fill="url(#sv)" stroke="#6F7B80" stroke-width="1.5"></ellipse>
+<ellipse cx="40" cy="36" rx="29" ry="17" fill="#AEB9BE" opacity=".7"></ellipse>
+</svg>
+<img src="assets/butter.webp" alt="Қасықтағы сарымай" style="position: absolute; left: 6px; top: 12px; width: 68px; transform: scale(${v.bz.ss})" />
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid #12282A">
+<p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #9FB5AF">САРЫМАЙ ФИЛЬМІ · КАДР ${v.bz.frame} / 240</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap">
+${(v.bz.tabs||[]).map((t, $index) => html`
+<button type="button" onClick=${t.go} style="background: none; border: none; border-bottom: 2px solid ${t.line}; color: ${t.color}; padding: 12px 4px; min-width: 120px; text-align: left; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer">${t.name}</button>
+`)}
+</div>
+</div>
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #0A0F1F; color: #EAF0FF; border: 1px solid #1C2750">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #8FA3D8">08 / 10</span>
+<section id="coll" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #6FE3C9">— 08 · КОЛЛЕКЦИЯ</p>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 80px; line-height: 1">Дала<br /><em style="color: #6FE3C9">коллекциясы.</em></h2>
+</div>
+<p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.7; color: #9FB5AF">Төрт дәм, бір дастарқан. Әр өнімнің өз түсі, өз жарығы бар.</p>
+</div>
+<div class="two" style="background: #111A33; border: 1px solid #22305A; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center">
+<div>
+<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #9FB5AF">0${v.selNo} / 04</p>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 60px; line-height: 1.05">${v.feat.n}</h3>
+<p style="margin: 16px 0 24px; max-width: 420px; font-size: 15px; line-height: 1.7; color: #9FB5AF">${v.feat.d}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px">
+<span style="border: 1px solid #2E3E6E; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px">${v.feat.cat}</span>
+<span style="border: 1px solid #2E3E6E; border-radius: 999px; padding: 8px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px; display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: ${v.feat.glow}"></span>${v.feat.s}</span>
+</div>
+<div style="display: flex; gap: 24px; align-items: center">
+<button type="button" class="btn" onClick=${v.addFeat} style="background: ${v.feat.glow}; color: #061211; border: none; padding: 16px 28px; border-radius: 999px; font-family: Montserrat, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; cursor: pointer; min-height: 48px">СЕБЕТКЕ ҚОСУ</button>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 32px">${v.feat.price}</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 44px">
+<button type="button" onClick=${v.prev} aria-label="Алдыңғы өнім" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2E3E6E; background: none; color: #EAF3F0; cursor: pointer; font-size: 18px">‹</button>
+<button type="button" onClick=${v.next} aria-label="Келесі өнім" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #2E3E6E; background: none; color: #EAF3F0; cursor: pointer; font-size: 18px">›</button>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #9FB5AF">СТУДИЯЛЫҚ ФОТО · КАРТОЧКАЛАРДЫ ҚОЗҒАЛТЫҢЫЗ</span>
+</div>
+</div>
+<div style="height: 440px; display: flex; align-items: center; justify-content: center; perspective: 1000px">
+<img src=${v.feat.cut} alt=${v.feat.n} style="width: 380px; max-width: 100%; animation: fl 5s ease-in-out infinite; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px ${v.feat.glow})" />
+</div>
+</div>
+<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
+${(v.switcher||[]).map((s, $index) => html`
+<button type="button" onClick=${s.pick} style="display: flex; align-items: center; gap: 14px; background: ${s.bg}; border: 1px solid ${s.border}; border-radius: 16px; padding: 14px 16px; color: #EAF3F0; cursor: pointer; text-align: left; min-height: 64px">
+<span style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: ${s.glow}; box-shadow: 0 0 14px ${s.glow}"></span>
+<span><span style="display: block; font-family: 'Cormorant Garamond', serif; font-size: 20px">${s.n}</span><span style="display: block; font-family: Montserrat, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #9FB5AF">${s.cat} · ${s.price}</span></span>
+</button>
+`)}
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #F7F3EA; color: #1E2A22; border: 1px solid #E5DCCB">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #2F6B4F">09 / 10</span>
+<section id="shop" style="max-width: 1280px; margin: 0 auto; padding: 90px 32px 100px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 36px">
+<div><p style="margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #2F6B4F">— 09 · ДҮКЕН</p><h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px">Барлық өнім</h2></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+${(v.filters||[]).map((fl, $index) => html`
+<button type="button" onClick=${fl.pick} style="background: ${fl.bg}; color: ${fl.color}; border: none; border-radius: 999px; padding: 12px 18px; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer; min-height: 44px">${fl.name}</button>
+`)}
+</div>
+</div>
+<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+${(v.shown||[]).map((p, $index) => html`
+<div class="pc" style="background: #FFFFFF; border: 1px solid #E5DCCB; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<img src=${p.ph} alt=${p.n} style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; display: block" />
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 23px">${p.n}</span>
+<span style="font-size: 13px; font-weight: 700; color: #2F6B4F">${p.price}</span>
+</div>
+<span style="padding: 0 4px; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #6B7A72">${p.cat} · ${p.s}</span>
+<button type="button" class="add" onClick=${p.add} style="background: none; color: #1E2A22; border: 1px solid #CFC4AE; border-radius: 999px; padding: 12px; font-family: Montserrat, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer; min-height: 44px; transition: background .25s, color .25s">СЕБЕТКЕ ҚОСУ</button>
+</div>
+`)}
+</div>
+</section>
+</div>
+<div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #0C0A07; color: #F1EADC; border: 1px solid #3A3122">
+<span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #C99A3E">10 / 10</span>
+<section id="bailanys" style="position: relative; padding: 90px 64px 70px">
+<div style="position: absolute; inset: 0; background: radial-gradient(800px 420px at 15% 0%, rgba(201,154,62,.18), transparent 60%)"></div>
+<div class="two" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div>
+<p style="margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #C99A3E">— 10 · БАЙЛАНЫС</p>
+<h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 72px; line-height: 1"><span class="foil">Дүкенге</span><br /><em>келіңіз.</em></h2>
+<p style="margin: 0 0 8px; font-size: 16px; color: #F1EADC">EREKE табиғи сүт өнімдері дүкені</p>
+<p style="margin: 0 0 30px; font-size: 15px; line-height: 1.7; color: #A79B85">Алматы облысы, Жамбыл ауданы, Ұзынағаш кенті. Байбол дүкенінің (Жамбыл көшесі, 8/1) алдында.</p>
+<a class="btn" href="https://2gis.kz/almaty/geo/70000001118426658/76.301737,43.221719" style="display: inline-block; border: 1px solid #C99A3E; color: #F3D99A; text-decoration: none; padding: 16px 26px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 2px">2ГИС-ТЕ АШУ →</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="https://wa.me/77057712337" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; background: #15120D; border: 1px solid #3A3122; border-radius: 10px; padding: 22px 24px; color: #F1EADC"><span><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #25D366">WHATSAPP</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px">+7 705 771 23 37</span></span><span style="color: #C99A3E">Жазу →</span></a>
+<a href="tel:+77057712337" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; background: #15120D; border: 1px solid #3A3122; border-radius: 10px; padding: 22px 24px; color: #F1EADC"><span><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #C99A3E">ТЕЛЕФОН</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px">8 705 771 23 37</span></span><span style="color: #C99A3E">Қоңырау →</span></a>
+<a href="https://www.tiktok.com/@erkin.kayrat86" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; background: #15120D; border: 1px solid #3A3122; border-radius: 10px; padding: 22px 24px; color: #F1EADC"><span><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #C99A3E">TIKTOK</span><span style="font-family: 'Cormorant Garamond', serif; font-size: 28px">@erkin.kayrat86</span></span><span style="color: #C99A3E">Ашу →</span></a>
+</div>
+</div>
+</section>
+<footer style="border-top: 1px solid #3A3122; padding: 48px 32px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 14px"><img src="assets/logo.png" alt="EREKE" style="width: 52px; height: 52px; border-radius: 50%" /><div><p style="margin: 0 0 6px; font-weight: 600; font-size: 15px; letter-spacing: 4px">EREKE_M&D</p><p style="margin: 0; font-size: 12px; color: #9FB5AF">© EREKE M&D. Табиғи өнімдер дүкені.</p></div></div>
+<div style="display: flex; gap: 48px; flex-wrap: wrap; font-size: 12px">
+<div><p style="margin: 0 0 6px; font-weight: 700; letter-spacing: 2px">МЕКЕНЖАЙ</p><p style="margin: 0; color: #9FB5AF">Ұзынағаш</p></div>
+<div><p style="margin: 0 0 6px; font-weight: 700; letter-spacing: 2px">БАЙЛАНЫС</p><p style="margin: 0; color: #9FB5AF">+7 705 771 23 37</p></div>
+<div><p style="margin: 0 0 6px; font-weight: 700; letter-spacing: 2px">САТУШЫЛАРҒА</p><a href="https://ereke-pay.vercel.app" style="color: #9FB5AF">ERKE PAY</a></div>
+</div>
+</div>
+</footer>
+</div>
+
+</div>
+`; }
+}
+
+render(html`<${App} />`, document.getElementById('app'));
+</script>
+</body>
+</html>
