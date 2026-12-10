@@ -31,7 +31,7 @@ a{color:#EAF3F0}a:hover{color:#6FE3C9}
 .pc:hover{transform:perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-10px);border-color:#6FE3C9!important;box-shadow:0 30px 60px -20px rgba(111,227,201,.45)}
 .pc:hover .add{background:#6FE3C9!important;color:#061211!important;border-color:#6FE3C9!important}
 .btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px -6px currentColor}
-@media (max-width:860px){.two{grid-template-columns:1fr!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.navl{display:none!important}.big{font-size:54px!important}#erkin,#bailanys{padding:56px 22px!important}.stage{height:420px!important}.inner{transform:scale(.62)}.ringwrap{transform:scale(.62)}}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)!important}.frame{width:86%!important;animation:none!important;transform:none!important}.hbtn{display:none!important}h2{font-size:44px!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.navl{display:none!important}.big{font-size:54px!important}#erkin,#bailanys{padding:56px 22px!important}.stage{height:420px!important}.inner{transform:scale(.62)}.ringwrap{transform:scale(.62)}}
 </style>
 <style>html{scroll-behavior:smooth}#app:empty{min-height:100vh;background:#050505}</style>
 </head>
@@ -242,7 +242,7 @@ class App extends Component {
 <a href="#bailanys" style="text-decoration: none; color: #9FB5AF">БАЙЛАНЫС</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 18px">
-<a class="btn" href="https://ereke.vercel.app" style="border: 1px solid #3A5A55; color: #EAF3F0; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 2px">ТАПСЫРЫС</a>
+<a class="btn hbtn" href="https://ereke.vercel.app" style="border: 1px solid #3A5A55; color: #EAF3F0; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 2px">ТАПСЫРЫС</a>
 <span style="position: relative; display: inline-flex" aria-label="Себет">
 <svg aria-hidden="true" viewBox="0 0 24 24" style="width: 22px; height: 22px" fill="none" stroke="#EAF3F0" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>
 <span style="position: absolute; top: -8px; right: -10px; min-width: 18px; height: 18px; border-radius: 9px; background: #6FE3C9; color: #061211; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">${v.bag}</span>
