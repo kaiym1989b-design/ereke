@@ -27,8 +27,18 @@ a{color:#EAF3F0}a:hover{color:#6FE3C9}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 .ringwrap:hover .ring,.belt:hover .track{animation-play-state:paused}
 .rc{transition:transform .3s}.rc:hover{transform:scale(1.06)}
-.pc{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
-.pc:hover{transform:perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-10px);border-color:#6FE3C9!important;box-shadow:0 30px 60px -20px rgba(111,227,201,.45)}
+.pc{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.pc:hover{--ty:-10px;border-color:#6FE3C9!important;box-shadow:0 30px 60px -20px rgba(111,227,201,.45)}
+.pc.live{transition:transform .12s linear,border-color .3s,box-shadow .3s}
+/* Parallax (60fps: Apple Music Replay — қабат-қабат қалқу) */
+.px{translate:calc(var(--px,0)*var(--d,0)*1px) calc(var(--py,0)*var(--d,0)*1px + var(--sy,0)*var(--s,0)*1px);will-change:translate}
+/* Gyro glare (60fps: Binge Movie Cover — жарық жылтыры) */
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--go,0);transition:opacity .35s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,.12) 35%,transparent 60%);mix-blend-mode:soft-light;z-index:2}
+.pc:hover .glare,.pc.live .glare{--go:1}
+.pc .glare{mix-blend-mode:overlay;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.85),rgba(255,255,255,.2) 30%,transparent 55%)}
+.tiltbox{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .2s ease-out}
+.tiltbox .glare{--go:1;mix-blend-mode:overlay;background:radial-gradient(300px circle at var(--gx,30%) var(--gy,25%),rgba(255,255,255,.9),rgba(255,255,255,.25) 35%,transparent 60%);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+@media (prefers-reduced-motion:reduce){.px{translate:none}.tiltbox,.pc{--rx:0deg!important;--ry:0deg!important}}
 .pc:hover .add{background:#6FE3C9!important;color:#061211!important;border-color:#6FE3C9!important}
 .btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px -6px currentColor}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)!important}.frame{width:86%!important;animation:none!important;transform:none!important}.hbtn{display:none!important}h2{font-size:44px!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.navl{display:none!important}.big{font-size:54px!important}#erkin,#bailanys{padding:56px 22px!important}.stage{height:420px!important}.inner{transform:scale(.62)}.ringwrap{transform:scale(.62)}}
@@ -254,8 +264,9 @@ class App extends Component {
 <div style="margin: 22px auto; max-width: 1400px; border-radius: 36px; overflow: clip; position: relative; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); background: #0C0A07; color: #F1EADC; border: 1px solid #3A3122">
 <span style="position: absolute; top: 26px; right: 34px; z-index: 6; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #C99A3E">01 / 10</span>
 <section id="erkin" style="position: relative; padding: 80px 64px; min-height: 760px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center" class="two">
-<div style="position: absolute; inset: 0; background: radial-gradient(900px 520px at 80% 10%, rgba(201,154,62,.22), transparent 60%)"></div>
-<div style="position: relative; animation: rise 1s ease-out both">
+<div class="px" style="--d: -26; --s: .25; position: absolute; inset: -60px; background: radial-gradient(900px 520px at 80% 10%, rgba(201,154,62,.22), transparent 60%)"></div>
+<div class="px" aria-hidden="true" style="--d: -44; --s: .4; position: absolute; width: 380px; height: 380px; right: 4%; top: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(243,217,154,.16), transparent 65%); filter: blur(10px)"></div>
+<div class="px" style="--d: 8; position: relative; animation: rise 1s ease-out both">
 <p style="margin: 0 0 22px; font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #C99A3E">— ІСКЕР · ПОРТРЕТ · EREKE M&D</p>
 <h1 class="big" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 104px; line-height: .95"><span class="foil">Еркін</span><br /><em style="font-weight: 500; color: #F1EADC">Қайрат</em></h1>
 <p style="margin: 26px 0 10px; font-size: 18px; line-height: 1.6; color: #F1EADC">EREKE M&D табиғи сүт өнімдері дүкенінің иесі және директоры.</p>
@@ -271,11 +282,11 @@ class App extends Component {
 <div><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; color: #F3D99A">Ұзынағаш</p><p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #A79B85">ЖАМБЫЛ АУДАНЫ</p></div>
 </div>
 </div>
-<div class="tilt" style="position: relative; perspective: 1200px; display: flex; justify-content: center">
+<div class="tilt px" style="--d: 22; --s: -.12; position: relative; perspective: 1200px; display: flex; justify-content: center">
 <div class="frame" style="position: relative; width: 440px; max-width: 100%; transform: rotateY(-10deg) rotateX(4deg); transform-style: preserve-3d; animation: sway 9s ease-in-out infinite">
 <div style="position: absolute; inset: -14px; border: 1px solid #C99A3E; border-radius: 6px; transform: translateZ(-40px); opacity: .7"></div>
 <img src="assets/erkin-qairat.webp" alt="Еркін Қайрат, EREKE M&D директоры" style="width: 100%; display: block; border-radius: 4px; box-shadow: 0 50px 90px -20px rgba(0,0,0,.85), 0 0 70px rgba(201,154,62,.28)" />
-<div style="position: absolute; left: -36px; bottom: 48px; transform: translateZ(60px); background: rgba(12,10,7,.88); border: 1px solid #3A3122; border-radius: 6px; padding: 14px 18px; backdrop-filter: blur(6px)"><p style="margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #C99A3E">ДИРЕКТОР</p><p style="margin: 2px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 22px">EREKE M&D</p></div>
+<div class="px" style="--d: 18; position: absolute; left: -36px; bottom: 48px; transform: translateZ(60px); background: rgba(12,10,7,.88); border: 1px solid #3A3122; border-radius: 6px; padding: 14px 18px; backdrop-filter: blur(6px)"><p style="margin: 0; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #C99A3E">ДИРЕКТОР</p><p style="margin: 2px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 22px">EREKE M&D</p></div>
 </div>
 </div>
 </section>
@@ -533,7 +544,10 @@ ${(v.bz.tabs||[]).map((t, $index) => html`
 </div>
 </div>
 <div style="height: 440px; display: flex; align-items: center; justify-content: center; perspective: 1000px">
-<img src=${v.feat.cut} alt=${v.feat.n} style="width: 380px; max-width: 100%; animation: fl 5s ease-in-out infinite; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px ${v.feat.glow})" />
+<div style="width: 380px; max-width: 100%; animation: fl 5s ease-in-out infinite"><div class="tiltbox" data-tilt style="position: relative">
+<img src=${v.feat.cut} alt=${v.feat.n} style="width: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px ${v.feat.glow})" />
+<span class="glare" style="-webkit-mask-image: url(${v.feat.cut}); mask-image: url(${v.feat.cut})"></span>
+</div></div>
 </div>
 </div>
 <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -559,8 +573,9 @@ ${(v.filters||[]).map((fl, $index) => html`
 </div>
 <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
 ${(v.shown||[]).map((p, $index) => html`
-<div class="pc" style="background: #FFFFFF; border: 1px solid #E5DCCB; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div class="pc" data-tilt style="background: #FFFFFF; border: 1px solid #E5DCCB; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
 <img src=${p.ph} alt=${p.n} style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; display: block" />
+<span class="glare"></span>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 4px">
 <span style="font-family: 'Cormorant Garamond', serif; font-size: 23px">${p.n}</span>
 <span style="font-size: 13px; font-weight: 700; color: #2F6B4F">${p.price}</span>
@@ -608,6 +623,86 @@ ${(v.shown||[]).map((p, $index) => html`
 }
 
 render(html`<${App} />`, document.getElementById('app'));
+</script>
+<script>
+/* Parallax + gyro glare.
+   Үлгілер: 60fps.design — "Apple Music Replay 2025 Album Art Transitions" (қабат-қабат қалқу)
+   және "Binge Movie Cover Gyro Glare Interaction" (3D қисаю + жарық жылтыры).
+   Компьютерде тінтуірге, телефонда гироскопқа ілеседі. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+  var tx = 0, ty = 0, cx = 0, cy = 0, sy = 0, gyro = false;
+
+  // 1) Бүкіл бетке ортақ: тінтуір / гироскоп → --px, --py (-1..1)
+  addEventListener('pointermove', function (e) {
+    if (gyro || e.pointerType === 'touch') return;
+    tx = e.clientX / innerWidth * 2 - 1;
+    ty = e.clientY / innerHeight * 2 - 1;
+  }, { passive: true });
+
+  function onOrient(e) {
+    if (e.gamma == null) return;
+    gyro = true;
+    tx = Math.max(-1, Math.min(1, e.gamma / 25));
+    ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+  }
+  function startGyro() {
+    var D = window.DeviceOrientationEvent;
+    if (!D) return;
+    if (typeof D.requestPermission === 'function') {
+      // iPhone: рұқсат тек экранды басқанда сұралады
+      addEventListener('touchend', function ask() {
+        removeEventListener('touchend', ask);
+        D.requestPermission().then(function (r) { if (r === 'granted') addEventListener('deviceorientation', onOrient); }).catch(function () {});
+      });
+    } else {
+      addEventListener('deviceorientation', onOrient);
+    }
+  }
+  if (matchMedia('(pointer: coarse)').matches) startGyro();
+
+  addEventListener('scroll', function () { sy = Math.min(scrollY, 1400); }, { passive: true });
+
+  // 2) Карточкалар: курсор/саусақ тұрған жерге қисаяды, жылтыр соған жылжиды
+  function setCard(el, x, y) {
+    el.style.setProperty('--ry', (x - .5) * 16 + 'deg');
+    el.style.setProperty('--rx', (.5 - y) * 12 + 'deg');
+    el.style.setProperty('--gx', x * 100 + '%');
+    el.style.setProperty('--gy', y * 100 + '%');
+  }
+  function resetCard(el) {
+    el.classList.remove('live');
+    ['--rx', '--ry', '--gx', '--gy'].forEach(function (k) { el.style.removeProperty(k); });
+  }
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target.closest && e.target.closest('[data-tilt]');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.classList.add('live');
+    setCard(el, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) {
+    var el = e.target.closest && e.target.closest('[data-tilt]');
+    if (el && !el.contains(e.relatedTarget)) resetCard(el);
+  });
+
+  // 3) Тегіс қозғалыс (60 кадр/сек)
+  function frame() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    root.style.setProperty('--px', cx.toFixed(3));
+    root.style.setProperty('--py', cy.toFixed(3));
+    root.style.setProperty('--sy', sy.toFixed(0));
+    if (gyro) {
+      // Телефонда коллекциядағы өнім гироскоппен қисаяды (Binge сияқты)
+      var box = document.querySelector('.tiltbox');
+      if (box) setCard(box, (cx + 1) / 2, (cy + 1) / 2);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
